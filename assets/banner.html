@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EmberTurtle banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 640px; background: #17120f; overflow: hidden; }
+  body {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #f2e8df;
+    display: flex; align-items: center; padding: 0 120px; gap: 96px;
+  }
+  .text { flex: 1; }
+  h1 { font-size: 112px; line-height: 1; font-weight: 500; letter-spacing: -0.02em; }
+  p.sub { margin-top: 28px; font-size: 38px; line-height: 1.35; color: #c9bbae; max-width: 760px; }
+  .row { margin-top: 44px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .chip { font-size: 24px; padding: 10px 20px; border-radius: 12px; background: #221a15; color: #f2e8df; border: 1px solid #3a2c22; }
+  .chip.accent { border-color: #e8742a; }
+  #logo { width: 432px; height: 240px; flex: none; image-rendering: pixelated; }
+  .floor { position: absolute; left: 120px; right: 120px; bottom: 56px; height: 1px; background: #3a2c22; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <h1>EmberTurtle</h1>
+    <p class="sub">A fast, private browser on Firefox's engine. No tracking, no accounts, no AI sidebar.</p>
+    <div class="row">
+      <span class="chip accent">No tracking</span>
+      <span class="chip">uBlock Origin + Privacy Badger</span>
+      <span class="chip">Vertical or horizontal tabs</span>
+      <span class="chip">4 themes</span>
+    </div>
+  </div>
+  <svg id="logo" viewBox="0 0 18 10" shape-rendering="crispEdges"></svg>
+  <div class="floor"></div>
+<script>
+  var rows = ["....KKKKKKKK......","..KKOOHHHHOOKK....",".KOOHHDOODHHOOK...","KOOHDOOHHOODOOKSSS","KODDOOODDOOODDKSES","KOOOOOOOOOOOOKKSSS",".KKKKKKKKKKKKKSSS.","..KSSK....KSSK....","..KSSK....KSSK....","..KKKK....KKKK...."];
+  var c = {K:"#6b3414",O:"#e8742a",H:"#f2a65a",D:"#b8501a",S:"#c99a62",E:"#1a0d05"};
+  var s = "";
+  rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (c[r[x]]) s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + c[r[x]] + '"/>'; });
+  document.getElementById("logo").innerHTML = s;
+</script>
+</body>
+</html>

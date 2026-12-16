@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ember" data-accent="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: https://emberturtle.invalid; form-action https://duckduckgo.com https://www.google.com">
+<title>EmberTurtle</title>
+<style>
+  :root {
+    --base: #17120f; --surface: #221a15; --raised: #2c221b; --border: #3a2c22;
+    --text: #f2e8df; --muted: #9a8b7e; --accent: #e8742a; --on-accent: #1a0d05;
+    color-scheme: dark;
+  }
+  [data-theme="oled"] { --base: #000; --surface: #0b0b0b; --raised: #151515; --border: #242424; --text: #ededed; --muted: #8c8c8c; --accent: #e8742a; }
+  [data-theme="grey"] { --base: #1e1f22; --surface: #2a2b2f; --raised: #35363b; --border: #46474d; --text: #ececee; --muted: #9a9ba1; --accent: #e0e2e7; }
+  [data-theme="blue"] { --base: #0f1722; --surface: #162131; --raised: #1e2d44; --border: #2b3e5c; --text: #e8eff9; --muted: #8da1bf; --accent: #4c9bff; }
+  [data-accent="ember"] { --accent: #e8742a; }
+  [data-accent="amber"] { --accent: #f2a65a; }
+  [data-accent="green"] { --accent: #3fb27f; }
+  [data-accent="blue"]  { --accent: #4c9bff; }
+  [data-accent="pink"]  { --accent: #e5619a; }
+  [data-accent="white"] { --accent: #f2f2f2; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--base); color: var(--text);
+    font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 24px 96px;
+  }
+  main { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  #logo { width: 144px; height: 80px; image-rendering: pixelated; }
+  h1 { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+  form.search { width: 100%; }
+  input[type="search"] {
+    width: 100%; height: 52px; padding: 0 20px; border-radius: 14px; border: 1px solid transparent;
+    background: var(--surface); color: var(--text); font: inherit; outline: none;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  input[type="search"]::placeholder { color: var(--muted); }
+  input[type="search"]:hover { background: var(--raised); }
+  input[type="search"]:focus { border-color: var(--accent); background: var(--raised); }
+  #pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 12px; width: 100%; margin-top: 8px; }
+  .pin {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 12px;
+    border-radius: 12px; color: var(--text); text-decoration: none; font-size: 13px;
+    background: transparent; border: none; cursor: pointer; font-family: inherit;
+    transition: background-color 120ms ease;
+  }
+  .pin:hover, .pin:focus-visible { background: var(--surface); outline: none; }
+  .pin:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .pin .tile { width: 48px; height: 48px; border-radius: 12px; background: var(--raised); display: grid; place-items: center; font-size: 20px; font-weight: 500; }
+  .pin .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .pin.add .tile { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+  #adder { display: none; width: 100%; gap: 8px; }
+  #adder.open { display: flex; }
+  #adder input { flex: 1; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; outline: none; }
+  #adder input:focus { border-color: var(--accent); }
+  button.plain { height: 40px; padding: 0 16px; border-radius: 10px; border: none; background: var(--raised); color: var(--text); font: inherit; cursor: pointer; }
+  button.plain:hover { background: var(--border); }
+  #err { color: #e8a08a; font-size: 13px; min-height: 20px; width: 100%; }
+
+  #customizeBtn { position: fixed; top: 16px; right: 16px; height: 36px; padding: 0 14px; font-size: 13px; }
+  #panel {
+    position: fixed; top: 60px; right: 16px; width: 320px; max-height: calc(100vh - 80px); overflow: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: none;
+  }
+  #panel.open { display: block; }
+  #panel h2 { margin: 0 0 12px; font-size: 14px; font-weight: 500; }
+  .group { margin-bottom: 16px; }
+  .group:last-child { margin-bottom: 0; }
+  .group .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px;
+    background: var(--raised); color: var(--text); border: 1px solid transparent; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .opt:hover { border-color: var(--border); }
+  .opt[aria-pressed="true"] { border-color: var(--accent); }
+  .sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,.15); }
+  .dot { width: 28px; height: 28px; padding: 0; justify-content: center; }
+  .dot .sw { width: 14px; height: 14px; border-radius: 50%; }
+  .auto-dot { font-size: 12px; width: auto; padding: 0 10px; }
+  @media (max-width: 480px) { h1 { font-size: 24px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<button class="plain" id="customizeBtn" type="button" aria-expanded="false" aria-controls="panel">Customize</button>
+<div id="panel" role="region" aria-label="Customize EmberTurtle">
+  <h2>Customize</h2>
+  <div class="group"><div class="label">Theme</div><div class="row" id="themes"></div></div>
+  <div class="group"><div class="label">Accent</div><div class="row" id="accents"></div></div>
+  <div class="group"><div class="label">Start page search</div><div class="row" id="search"></div><div class="label" style="margin-top:6px;text-transform:none;letter-spacing:0">Address bar: Settings, Search</div></div>
+  <div class="group"><div class="label">Tabs</div><div class="row" id="tabs"></div></div>
+  <div class="group"><div class="label">Density</div><div class="row" id="density"></div></div>
+  <div class="group"><div class="label">Bookmarks bar</div><div class="row" id="bookmarks"></div></div>
+</div>
+<main>
+  <svg id="logo" viewBox="0 0 18 10" shape-rendering="crispEdges" role="img" aria-label="EmberTurtle"></svg>
+  <h1 id="greeting">EmberTurtle</h1>
+  <form class="search" action="https://duckduckgo.com/" method="get">
+    <input type="search" name="q" placeholder="Search DuckDuckGo" autocomplete="off" autofocus aria-label="Search DuckDuckGo">
+  </form>
+  <div id="pins" role="list"></div>
+  <form id="adder" autocomplete="off">
+    <input id="adderInput" type="text" placeholder="example.com" aria-label="Site address">
+    <button class="plain" type="submit">Add</button>
+  </form>
+  <div id="err" role="status"></div>
+</main>
+<script>
+(function () {
+  var rows = ["....KKKKKKKK......","..KKOOHHHHOOKK....",".KOOHHDOODHHOOK...","KOOHDOOHHOODOOKSSS","KODDOOODDOOODDKSES","KOOOOOOOOOOOOKKSSS",".KKKKKKKKKKKKKSSS.","..KSSK....KSSK....","..KSSK....KSSK....","..KKKK....KKKK...."];
+  var c = {K:"#6b3414",O:"#e8742a",H:"#f2a65a",D:"#b8501a",S:"#c99a62",E:"#1a0d05"};
+  var svg = "";
+  rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { if (c[r[x]]) svg += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + c[r[x]] + '"/>'; } });
+  document.getElementById("logo").innerHTML = svg;
+
+  var h = new Date().getHours();
+  document.getElementById("greeting").textContent = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+
+  /* ---- settings ---- */
+  var DEFAULTS = { theme: "ember", accent: "auto", search: "duckduckgo", tabs: "vertical", density: "compact", bookmarks: "hide" };
+  var ENGINES = { duckduckgo: { name: "DuckDuckGo", action: "https://duckduckgo.com/" }, google: { name: "Google", action: "https://www.google.com/search" } };
+  var CHOICES = {
+    theme: [["ember","Ember","#e8742a"],["oled","OLED black","#000000"],["grey","Grey","#46474d"],["blue","Blue","#4c9bff"]],
+    accent: [["auto","Auto",null],["ember","Ember","#e8742a"],["amber","Amber","#f2a65a"],["green","Green","#3fb27f"],["blue","Blue","#4c9bff"],["pink","Pink","#e5619a"],["white","White","#f2f2f2"]],
+    search: [["duckduckgo","DuckDuckGo",null],["google","Google",null]],
+    tabs: [["vertical","Vertical",null],["horizontal","Horizontal",null]],
+    density: [["compact","Compact",null],["normal","Normal",null]],
+    bookmarks: [["hide","Hidden",null],["show","Shown",null]]
+  };
+  var state = {};
+  function fromHash(k) {
+    var m = new RegExp("[#&]" + k + "=([a-z]+)").exec(location.hash);
+    return m ? m[1] : null;
+  }
+  function load() {
+    Object.keys(DEFAULTS).forEach(function (k) {
+      var v = null;
+      try { v = localStorage.getItem("emberturtle." + k); } catch (e) {}
+      // The browser's own setting (passed in the address) wins for theme and accent
+      var h = (k === "theme" || k === "accent") ? fromHash(k) : null;
+      state[k] = h || v || DEFAULTS[k];
+      if (h) { try { localStorage.setItem("emberturtle." + k, h); } catch (e) {} }
+    });
+  }
+  function save(k, v) { try { localStorage.setItem("emberturtle." + k, v); } catch (e) {} }
+  // The browser listens for these requests (they never leave the computer)
+  // A fresh query each time, so the request is never served from the image cache
+  function tell(k, v) { try { new Image().src = "https://emberturtle.invalid/set/" + k + "/" + v + "?n=" + Date.now(); } catch (e) {} }
+  function paint() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-accent", state.accent);
+    var eng = ENGINES[state.search] || ENGINES.duckduckgo;
+    var form = document.querySelector("form.search"), box = form.querySelector("input[name=q]");
+    form.setAttribute("action", eng.action);
+    box.setAttribute("placeholder", "Search " + eng.name);
+    box.setAttribute("aria-label", "Search " + eng.name);
+    Object.keys(CHOICES).forEach(function (k) {
+      var box = document.getElementById(k === "theme" ? "themes" : k === "accent" ? "accents" : k);
+      Array.prototype.forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === state[k] ? "true" : "false"); });
+    });
+  }
+  function build() {
+    Object.keys(CHOICES).forEach(function (k) {
+      var box = document.getElementById(k === "theme" ? "themes" : k === "accent" ? "accents" : k);
+      CHOICES[k].forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt" + (k === "accent" && o[2] ? " dot" : "") + (k === "accent" && !o[2] ? " auto-dot" : "");
+        b.setAttribute("data-v", o[0]); b.setAttribute("aria-label", o[1]); b.title = o[1];
+        if (o[2]) { var s = document.createElement("span"); s.className = "sw"; s.style.background = o[2]; b.appendChild(s); }
+        if (k !== "accent" || !o[2]) b.appendChild(document.createTextNode(o[1]));
+        b.addEventListener("click", function () { state[k] = o[0]; save(k, o[0]); if (k !== "search") tell(k, o[0]); paint(); });
+        box.appendChild(b);
+      });
+    });
+  }
+  load(); build(); paint();
+  // Settings are sent only when the user clicks. One-shot command in the address (#set=theme:oled):
+  // applied once, then removed from the address so a reload or a new tab never repeats it.
+  (function () {
+    var m = /[#&]set=([a-z]+):([a-z]+)/.exec(location.hash);
+    if (!m || !CHOICES[m[1]]) return;
+    var ok = CHOICES[m[1]].some(function (o) { return o[0] === m[2]; });
+    if (!ok) return;
+    state[m[1]] = m[2]; save(m[1], m[2]); if (m[1] !== "search") tell(m[1], m[2]); paint();
+    try { history.replaceState(null, "", location.pathname + location.search + location.hash.replace(/[#&]set=[a-z]+:[a-z]+/, "").replace(/^&/, "#")); } catch (e) {}
+  })();
+
+  var btn = document.getElementById("customizeBtn"), panel = document.getElementById("panel");
+  if (/[#&]panel=1/.test(location.hash)) { panel.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+  btn.addEventListener("click", function () {
+    var open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { panel.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+
+  /* ---- pinned sites ---- */
+  var KEY = "emberturtle.pins";
+  function loadPins() { try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function savePins(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  var pins = loadPins();
+  var box = document.getElementById("pins"), adder = document.getElementById("adder"), err = document.getElementById("err");
+  function render() {
+    box.innerHTML = "";
+    pins.forEach(function (p, i) {
+      var a = document.createElement("a");
+      a.className = "pin"; a.href = p.url; a.setAttribute("role", "listitem"); a.title = "Click to open. Shift-click to remove.";
+      var t = document.createElement("span"); t.className = "tile"; t.textContent = p.name.charAt(0).toUpperCase();
+      var n = document.createElement("span"); n.className = "name"; n.textContent = p.name;
+      a.appendChild(t); a.appendChild(n);
+      a.addEventListener("click", function (e) { if (e.shiftKey) { e.preventDefault(); pins.splice(i, 1); savePins(pins); render(); } });
+      box.appendChild(a);
+    });
+    var add = document.createElement("button");
+    add.className = "pin add"; add.type = "button";
+    add.innerHTML = '<span class="tile">+</span><span class="name">Add site</span>';
+    add.addEventListener("click", function () { adder.classList.toggle("open"); if (adder.classList.contains("open")) document.getElementById("adderInput").focus(); });
+    box.appendChild(add);
+  }
+  adder.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("adderInput"), raw = input.value.trim(), url;
+    err.textContent = "";
+    if (!raw) { err.textContent = "Enter a site address"; return; }
+    try { url = new URL(/^[a-z]+:\/\//i.test(raw) ? raw : "https://" + raw); } catch (x) { err.textContent = "That address isn't valid. Try example.com"; return; }
+    if (url.protocol !== "https:" && url.protocol !== "http:") { err.textContent = "Only http and https sites can be pinned"; return; }
+    pins.push({ name: url.hostname.replace(/^www\./, ""), url: url.href });
+    savePins(pins); input.value = ""; adder.classList.remove("open"); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

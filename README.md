@@ -1,0 +1,173 @@
+# <img src="assets/icon-64.png" alt="" width="32" height="32"> EmberTurtle
+
+<p align="center">
+  <img src="assets/banner.png" alt="EmberTurtle: a fast, private browser" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/itzalexzprime/emberturtle/releases/latest"><img src="https://img.shields.io/github/v/release/itzalexzprime/emberturtle?style=for-the-badge&color=e8742a&labelColor=17120f" alt="Latest release"></a>
+  <a href="https://github.com/itzalexzprime/emberturtle/releases"><img src="https://img.shields.io/github/downloads/itzalexzprime/emberturtle/total?style=for-the-badge&color=e8742a&labelColor=17120f" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-e8742a?style=for-the-badge&labelColor=17120f" alt="Windows 10 and 11">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/itzalexzprime/emberturtle?style=for-the-badge&color=e8742a&labelColor=17120f" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  A fast, private browser built on Firefox's engine.<br>
+  No tracking, no accounts, no AI sidebar, no promos. Your own internet experience.
+</p>
+
+<p align="center">
+  <a href="https://github.com/itzalexzprime/emberturtle/releases/latest"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://itzalexzprime.github.io/emberturtle/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="docs/INSTALL.md">Setup help</a>
+  &nbsp;·&nbsp;
+  <a href="docs/PRIVACY.md">Privacy</a>
+</p>
+
+<p align="center">
+  <img src="assets/themes.png" alt="EmberTurtle in its four themes: Ember, OLED black, Grey and Blue" width="100%">
+</p>
+
+### FAKES
+
+#### Check what you run. Download only from the [Releases page of this repository](https://github.com/itzalexzprime/emberturtle/releases). Copies on other sites, in ads or in search results can contain malware, and the real repository can be hard to find. Compare the SHA-256 checksum with the one in the release notes before you run the installer.
+
+### ANTIVIRUS
+
+#### The installer is not code-signed yet, so Windows SmartScreen shows a blue warning for it, and some antivirus tools can be cautious about any new unsigned program. Everything is built from the scripts in this repository (see [Building](docs/BUILDING.md)). If your antivirus blocks the file, you can check its hash against the release notes or build it yourself.
+
+## ⚙️ Usage
+
+1. Download `EmberTurtle-Setup-1.0.0.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
+2. Run it. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**.
+3. Press **Install**. It installs for your user only and needs no administrator rights.
+4. Press **Finish**. EmberTurtle opens, and uBlock Origin and Privacy Badger install in the first minute (this needs internet once).
+5. On the start page, press **Customize** to pick a theme, search engine and tab layout.
+
+Prefer no installer? Use `EmberTurtle-Portable-1.0.0.zip`: unzip anywhere and run `EmberTurtle.exe`.
+
+Silent install for scripts: `EmberTurtle-Setup-1.0.0.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
+
+## ✨ Why EmberTurtle
+
+- **No tracking.** Telemetry, studies, crash reports, sponsored tiles, remote experiments and Firefox accounts are switched off, and the programs that phone home are removed from the install.
+- **Blocking built in.** [uBlock Origin](https://github.com/gorhill/uBlock) and [Privacy Badger](https://privacybadger.org/) install on first run. Strict tracking protection and fingerprint protection are on.
+- **No bloat.** No AI chatbot or smart windows, no VPN or Relay promos, no Pocket, no shopping helpers, no weather or stock widgets, no "import your history" banners, no mascot.
+- **Your layout.** Vertical or horizontal tabs, compact or normal density, bookmarks bar on or off.
+- **Four themes.** Ember (default), OLED black, Grey and Blue, with seven accent colors. Orange is used sparingly: the active tab edge, focus rings and the shield.
+- **Your search engine.** DuckDuckGo is the default. Google is one click away on the start page, or in Settings.
+- **English interface.** No matter which language the base Firefox was built in.
+
+## ℹ️ What is in the download
+
+| File | What it is |
+|---|---|
+| `EmberTurtle-Setup-1.0.0.exe` | The installer (and uninstaller). Recommended |
+| `EmberTurtle-Portable-1.0.0.zip` | The same files without an installer |
+| `EmberTurtle.exe` | The launcher. Starts the browser with your profile in `%APPDATA%\EmberTurtle` |
+| `app\` | The browser itself (Firefox 162.0, rebranded) with EmberTurtle's policies and defaults |
+| `home\` | The start page |
+| `skeleton\chrome\` | The theme files, copied into your profile on every start |
+| `Uninstall.exe` | Removes the program and, if you choose, your data |
+
+## ☑️ Common questions and problems
+
+### Windows says "protected your PC"
+The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.0.0.exe -Algorithm SHA256` and compare it with the release notes.
+
+### uBlock Origin or Privacy Badger is missing
+They install on the first run and need an internet connection once. Wait a minute, then open the extensions button in the toolbar. If your network blocks addons.mozilla.org, install them manually from there.
+
+### I want Google as my search engine
+Open **Settings, Search** and pick **Google** under **Default search engine**. That changes the address bar. On the start page, press **Customize** and choose **Google** under **Start page search** to change its search box too. DuckDuckGo stays the default for new installs.
+
+### I want horizontal tabs
+Start page, **Customize**, **Tabs**, **Horizontal**. Or set `sidebar.verticalTabs` to `false` in `about:config`.
+
+### A website is broken
+Click the shield in the address bar to see what was blocked. In uBlock Origin or Privacy Badger you can turn blocking off for that one site.
+
+### The new tab page looks different from the start page
+New tabs use a plain, minimal page. The EmberTurtle start page (with Customize) opens when the browser starts and when you press the Home button.
+
+### How do I move my bookmarks and passwords from another browser?
+**Settings, Import data**. Your Firefox bookmarks can also be exported as an HTML file and imported.
+
+### How do I update?
+Automatic updates are off, because they would contact Mozilla. Install a newer EmberTurtle release over the old one. Your settings stay.
+
+### How do I uninstall?
+Windows **Settings, Apps, EmberTurtle, Uninstall**. The uninstaller asks whether to also delete your bookmarks, history and settings.
+
+### Is this a new browser engine?
+No. It is Mozilla Firefox, repackaged with different defaults, a different look and many features removed. Pages render exactly as they do in Firefox. It is not affiliated with Mozilla.
+
+### Does it replace my normal Firefox?
+No. EmberTurtle has its own folder and its own profile (`%APPDATA%\EmberTurtle`), so both can be installed and used side by side.
+
+### Some streaming sites do not play video
+Sites that use copy protection (DRM) may need extra components that EmberTurtle does not install by itself. If a site you need does not play, open an [issue](https://github.com/itzalexzprime/emberturtle/issues) with the site name.
+
+### I did not find my problem
+Open an [issue](https://github.com/itzalexzprime/emberturtle/issues) and say what you did, what you expected and what happened. Screenshots help.
+
+## 🎨 Themes and customizing
+
+<p align="center"><img src="assets/customize.png" alt="The Customize panel on the EmberTurtle start page" width="80%"></p>
+
+| Setting | Options |
+|---|---|
+| Theme | Ember, OLED black, Grey, Blue |
+| Accent | Auto, Ember, Amber, Green, Blue, Pink, White |
+| Search engine | DuckDuckGo (default), Google |
+| Tabs | Vertical, Horizontal |
+| Density | Compact, Normal |
+| Bookmarks bar | Hidden, Shown |
+
+More in [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md).
+
+## 🔒 Privacy at a glance
+
+| Area | What EmberTurtle does |
+|---|---|
+| Telemetry, studies, crash reports | Off. The programs that send them are deleted |
+| Accounts and sync | Off |
+| Automatic updates | Off (they contact Mozilla) |
+| AI features | Blocked. On-device page translation is kept |
+| Sponsored content and promos | Off |
+| Tracking protection | Strict, locked on. Fingerprint protection on |
+| Search | DuckDuckGo by default. Google is available if you choose it |
+
+The full list, and how to check it yourself, is in [docs/PRIVACY.md](docs/PRIVACY.md).
+
+## 🛠️ Building
+
+EmberTurtle is a repackaged Firefox, not a new engine. The scripts copy an installed Firefox, remove telemetry and update programs, apply policies and default settings, rewrite names and artwork inside the browser's resource archives, patch the executable icon and pack one installer. Nothing is downloaded at build time and no source build is needed.
+
+```powershell
+.\tools\build.ps1 -OutRoot .\dist\release
+.\tools\make-installer.ps1 -BuildDir .\dist\release -OutDir .\dist\out
+```
+
+Details: [docs/BUILDING.md](docs/BUILDING.md).
+
+## Honest limits
+
+- Windows only for now.
+- The installer is not code-signed, so SmartScreen warns on first run.
+- It is a repackaged Firefox 162.0, so it gets a newer Firefox only when a new EmberTurtle build is made.
+- There are no automatic security updates. Update by installing a newer release.
+
+## ⭐ Support the project
+
+If EmberTurtle is useful to you, press the **star** at the top of the page and tell a friend. It helps other people find it.
+
+## ⚖️ License
+
+EmberTurtle's scripts, theme, start page, installer and artwork are MIT licensed ([LICENSE](LICENSE)). The bundled browser is Mozilla Firefox under the Mozilla Public License 2.0, with source links in [NOTICE.md](NOTICE.md). EmberTurtle is not affiliated with or endorsed by Mozilla. Firefox is a trademark of the Mozilla Foundation.
+
+## 🩷 Thanks to the contributors
+
+[![Contributors](https://contrib.rocks/image?repo=itzalexzprime/emberturtle)](https://github.com/itzalexzprime/emberturtle/graphs/contributors)

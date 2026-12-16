@@ -1,0 +1,8 @@
+# build output
+dist/
+# raw screenshots (the published ones are assets/*.png)
+assets/shots/
+# local tooling output
+graphify-out/
+*.log
+Thumbs.db

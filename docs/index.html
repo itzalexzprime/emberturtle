@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmberTurtle: a fast, private browser</title>
+<meta name="description" content="EmberTurtle is a fast, private browser on Firefox's engine. No tracking, no accounts, no AI sidebar. Vertical tabs, four themes, uBlock Origin and Privacy Badger included.">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<style>
+  :root {
+    --base: #17120f; --side: #120e0b; --surface: #221a15; --raised: #2c221b; --border: #3a2c22;
+    --text: #f2e8df; --soft: #c9bbae; --muted: #9a8b7e; --ember: #e8742a; --on-ember: #1a0d05;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--base); color: var(--text); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); background: var(--side); }
+  header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 18px; text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; }
+  nav a { text-decoration: none; color: var(--soft); font-size: 15px; margin-left: 20px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 88px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  h1 { font-size: 56px; line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; }
+  .lead { margin-top: 20px; font-size: 20px; color: var(--soft); max-width: 34ch; }
+  .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; text-decoration: none; font-weight: 500; font-size: 16px; transition: background-color 120ms ease; }
+  .btn.primary { background: var(--ember); color: var(--on-ember); }
+  .btn.primary:hover { background: #f08a45; }
+  .btn.secondary { background: var(--raised); }
+  .btn.secondary:hover { background: var(--border); }
+  .btn:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  .note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .shot { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--side); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 34px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .sub { margin-top: 12px; color: var(--soft); max-width: 60ch; }
+  .cols { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 18px; font-weight: 500; margin-bottom: 12px; }
+  .card ul { list-style: none; padding: 0; display: grid; gap: 8px; color: var(--soft); font-size: 16px; }
+  .card li { padding-left: 16px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; background: var(--muted); border-radius: 2px; }
+  .card.kept li::before { background: var(--ember); }
+  .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+  .facts { margin-top: 24px; display: grid; gap: 12px; color: var(--soft); }
+  .facts b { color: var(--text); font-weight: 500; }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0 20px; margin-top: 12px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--muted); }
+  details[open] summary::after { content: "\2212"; }
+  details p { padding: 0 0 18px; color: var(--soft); }
+  code { background: var(--raised); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+  footer { border-top: 1px solid var(--border); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer p + p { margin-top: 8px; }
+  @media (max-width: 860px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; gap: 40px; }
+    h1 { font-size: 42px; }
+    nav a:nth-child(n+3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon-64.png" alt="">EmberTurtle</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
+      <a href="#faq">Questions</a>
+      <a href="https://github.com/itzalexzprime/emberturtle">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A browser that stays out of your way</h1>
+        <p class="lead">EmberTurtle runs on Firefox's engine and removes what you did not ask for: tracking, accounts, AI sidebars and promos.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/itzalexzprime/emberturtle/releases/latest/download/EmberTurtle-Setup-1.0.0.exe">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/itzalexzprime/emberturtle">View on GitHub</a>
+        </div>
+        <p class="note">Windows 10 and 11. Installs for your user only, no administrator rights.</p>
+      </div>
+      <div class="shot"><img src="assets/window-ember.png" alt="EmberTurtle with vertical tabs and the start page" width="1200" height="970"></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Quiet by default</h2>
+      <p class="sub">Nothing is sent to an EmberTurtle server, because there is none. Blocking is built on two proven extensions instead of new code.</p>
+      <div class="cols">
+        <div class="card kept">
+          <h3>What you get</h3>
+          <ul>
+            <li>uBlock Origin and Privacy Badger, installed on first run</li>
+            <li>Strict tracking and fingerprint protection</li>
+            <li>DuckDuckGo as the default search, Google one click away</li>
+            <li>Vertical tabs, or horizontal if you prefer</li>
+            <li>A start page that is just a search box</li>
+            <li>Private windows that look like the rest of the browser</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What is gone</h3>
+          <ul>
+            <li>Telemetry, studies and remote experiments</li>
+            <li>The AI chatbot, smart windows and link previews</li>
+            <li>VPN and Relay promos, Pocket, shopping helpers</li>
+            <li>Sponsored tiles, weather and stock widgets</li>
+            <li>Accounts, sync nags and "import your history" banners</li>
+            <li>Programs that phone home: crash reporter, ping sender, updater</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="wrap">
+      <h2>Four themes, one accent</h2>
+      <p class="sub">Ember is the default. Pick OLED black, Grey or Blue, then change the accent color. The whole window follows, not just the page.</p>
+      <div class="shot" style="margin-top:40px"><img src="assets/themes.png" alt="EmberTurtle in the Ember, OLED black, Grey and Blue themes" width="1630" height="1322" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Change it from the start page</h2>
+        <p class="sub">Open the start page (the Home button) and press Customize. Changes apply immediately.</p>
+        <div class="facts">
+          <p><b>Theme and accent.</b> Four themes and seven accent colors.</p>
+          <p><b>Search engine.</b> DuckDuckGo by default, or Google.</p>
+          <p><b>Tabs.</b> Vertical sidebar or a classic top strip.</p>
+          <p><b>Density and bookmarks bar.</b> Compact or normal, hidden or shown.</p>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/customize.png" alt="The Customize panel" width="1400" height="1131" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is this a new browser engine?</summary>
+        <p>No. EmberTurtle is Mozilla Firefox, repackaged with different defaults, a different look and many features removed. Pages render exactly as they do in Firefox. It is not affiliated with Mozilla.</p>
+      </details>
+      <details>
+        <summary>Windows says "protected your PC". Is the installer safe?</summary>
+        <p>The installer is not code-signed yet, so SmartScreen warns about every new program. Choose More info, then Run anyway. The SHA-256 checksum is in the release notes, and the whole build is in this repository.</p>
+      </details>
+      <details>
+        <summary>How does it update?</summary>
+        <p>Automatic updates are off because they contact Mozilla. Install a newer EmberTurtle release over the old one. Your settings are kept.</p>
+      </details>
+      <details>
+        <summary>Does it connect to the internet by itself?</summary>
+        <p>Only to install uBlock Origin and Privacy Badger from addons.mozilla.org, to refresh the tracking-protection lists, and to the sites you visit. The list is in the <a href="https://github.com/itzalexzprime/emberturtle/blob/main/docs/PRIVACY.md">privacy notes</a>.</p>
+      </details>
+      <details>
+        <summary>How do I remove it?</summary>
+        <p>Windows Settings, Apps, EmberTurtle, Uninstall. You can choose to keep or delete your bookmarks and history.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>EmberTurtle's scripts, theme, start page and installer are MIT licensed. The bundled browser is Mozilla Firefox under the Mozilla Public License 2.0.</p>
+    <p>EmberTurtle is not affiliated with or endorsed by Mozilla. Firefox is a trademark of the Mozilla Foundation.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Customize
+
+Open the start page (it opens when EmberTurtle starts, or press the Home button) and press **Customize** in the top right. Everything applies immediately and is remembered.
+
+<p align="center"><img src="../assets/customize.png" alt="The Customize panel on the EmberTurtle start page" width="100%"></p>
+
+## Themes
+
+| Theme | Look |
+|---|---|
+| **Ember** (default) | Warm charcoal with a dark-orange accent |
+| **OLED black** | True black surfaces for OLED screens, orange accent |
+| **Grey** | Neutral greys with a light accent |
+| **Blue** | Deep navy with a bright blue accent |
+
+## Accent
+
+Auto uses the theme's own accent. Or pick Ember, Amber, Green, Blue, Pink or White.
+The accent colors only the active tab edge, focus rings and the shield.
+
+## Search engine
+
+DuckDuckGo is the default. The start page has its own setting, **Start page search**, that switches only its search box to Google. To use Google in the address bar as well, open **Settings, Search** and change **Default search engine**. Google can see what you search while it is selected.
+
+## Tabs
+
+**Vertical** tabs sit in a sidebar on the left. **Horizontal** tabs sit across the top, like a classic browser.
+
+## Density and bookmarks bar
+
+Compact fits more on screen. The bookmarks bar is hidden by default and can be shown.
+
+## For tinkerers
+
+The settings are ordinary browser preferences. Open `about:config` and search for `emberturtle`:
+
+| Preference | Values |
+|---|---|
+| `emberturtle.theme` | `ember`, `oled`, `grey`, `blue` |
+| `emberturtle.accent` | `auto`, `ember`, `amber`, `green`, `blue`, `pink`, `white` |
+| `sidebar.verticalTabs` | `true` (vertical) or `false` (horizontal) |
+| default search engine | **Settings, Search, Default search engine** |
+
+The theme itself is `chrome/userChrome.css` in your profile (`%APPDATA%\EmberTurtle\Profile`). It is copied from the
+install folder on every start, so put your own tweaks in a separate `userChrome-extra.css` and import it,
+or edit the source in `profile/chrome/` of this repository and rebuild.

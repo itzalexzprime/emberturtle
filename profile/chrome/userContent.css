@@ -1,0 +1,71 @@
+/* Built-in about: pages follow the EmberTurtle palette (Ember). */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #17120f !important;
+    --in-content-page-color: #f2e8df !important;
+    --in-content-box-background: #221a15 !important;
+    --in-content-box-border-color: #3a2c22 !important;
+    --in-content-primary-button-background: #e8742a !important;
+    --in-content-primary-button-background-hover: #f08a45 !important;
+    --in-content-primary-button-background-active: #d9631a !important;
+    --in-content-primary-button-text-color: #1a0d05 !important;
+    --in-content-accent-color: #e8742a !important;
+    --in-content-link-color: #f2a65a !important;
+    --in-content-item-selected: #2c221b !important;
+    --in-content-item-selected-text: #f2e8df !important;
+    --in-content-focus-outline-color: #e8742a !important;
+    --color-accent-primary: #e8742a !important;
+    --color-accent-primary-hover: #f08a45 !important;
+    --color-accent-primary-active: #d9631a !important;
+    --background-color-canvas: #17120f !important;
+    --background-color-box: #221a15 !important;
+    --button-background-color-primary: #e8742a !important;
+    --button-text-color-primary: #1a0d05 !important;
+    --text-color-accent-primary: #f2a65a !important;
+    --page-nav-button-background-color-selected: #2c221b !important;
+    --page-nav-button-text-color-selected: #f2e8df !important;
+    --page-nav-button-indicator-background-color: #e8742a !important;
+    --border-color-selected: #3a2c22 !important;
+  }
+}
+
+/* Settings page: remove Firefox account/sync, the managed-by-organization notice and the default-browser card */
+@-moz-document url-prefix("about:preferences") {
+  /* Set on the element itself: values set on :root are overridden by the component's own :host rules */
+  moz-page-nav-button {
+    --page-nav-button-background-color-selected: #2c221b !important;
+    --page-nav-button-text-color-selected: #f2e8df !important;
+    --page-nav-button-indicator-background-color: #e8742a !important;
+    --border-color-selected: #3a2c22 !important;
+  }
+  #policies-container,
+  #policies-container-content,
+  setting-group[groupid="defaultBrowserHome"],
+  setting-group[groupid="defaultBrowserSync"],
+  #defaultBrowserHome,
+  #defaultBrowserSync,
+  #category-sync,
+  #category-sync-group,
+  moz-page-nav-button[view="paneSync"],
+  #paneSync,
+  #syncGroup,
+  #fxaGroup,
+  #defaultBrowserBox,
+  setting-group[groupid="defaultBrowser"],
+  #category-more-from-mozilla,
+  moz-page-nav-button[view="paneMoreFromMozilla"],
+  #mozilla-products-group,
+  #moreFromMozillaCategory {
+    display: none !important;
+  }
+}
+
+/* The built-in new tab page: no Firefox "personalize" menu */
+@-moz-document url("about:newtab"), url("about:home"), url-prefix("about:newtab") {
+  .personalize-button,
+  .customize-menu,
+  .personalize-menu,
+  [class*="personalize"] {
+    display: none !important;
+  }
+}

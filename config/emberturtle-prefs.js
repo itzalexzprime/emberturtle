@@ -1,0 +1,109 @@
+// EmberTurtle default preferences. These are defaults, not locks: changes the user makes persist.
+
+// Theme and layout
+pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+pref("browser.uidensity", 1);
+pref("sidebar.revamp", true);
+pref("sidebar.verticalTabs", true);
+pref("sidebar.main.tools", "history,bookmarks");
+pref("browser.toolbars.bookmarks.visibility", "never");
+pref("browser.tabs.firefox-view", false);
+pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
+pref("browser.contextual-password-manager.enabled", false);
+pref("browser.urlbar.shortcuts.quickactions", false);
+pref("browser.startup.page", 1);
+
+// First run and promos
+pref("browser.aboutwelcome.enabled", false);
+pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.rights.3.shown", true);
+pref("browser.messaging-system.whatsNewPanel.enabled", false);
+pref("startup.homepage_welcome_url", "");
+pref("startup.homepage_welcome_url.additional", "");
+pref("browser.startup.homepage_override.mstone", "ignore");
+pref("datareporting.policy.firstRunURL", "");
+
+// Privacy
+pref("privacy.trackingprotection.enabled", true);
+pref("privacy.trackingprotection.socialtracking.enabled", true);
+pref("privacy.fingerprintingProtection", true);
+pref("privacy.globalprivacycontrol.enabled", true);
+pref("privacy.donottrackheader.enabled", true);
+pref("network.prefetch-next", false);
+pref("network.dns.disablePrefetch", true);
+pref("network.predictor.enabled", false);
+pref("network.captive-portal-service.enabled", false);
+pref("network.connectivity-service.enabled", false);
+pref("browser.safebrowsing.downloads.remote.enabled", false);
+
+// Telemetry and reports
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("toolkit.telemetry.archive.enabled", false);
+pref("browser.ping-centre.telemetry", false);
+pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
+pref("browser.newtabpage.activity-stream.telemetry", false);
+pref("app.shield.optoutstudies.enabled", false);
+pref("app.normandy.enabled", false);
+pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+pref("breakpad.reportURL", "");
+
+// Bloat: promos, shopping, sponsored, widgets, AI
+pref("browser.vpn_promo.enabled", false);
+pref("browser.privatebrowsing.vpnpromourl", "");
+pref("browser.contentblocking.report.vpn.enabled", false);
+pref("browser.contentblocking.report.hide_vpn_banner", true);
+pref("browser.contentblocking.report.monitor.enabled", false);
+pref("browser.contentblocking.report.lockwise.enabled", false);
+pref("browser.promo.focus.enabled", false);
+pref("browser.promo.pin.enabled", false);
+pref("browser.shopping.experience2023.enabled", false);
+pref("browser.newtabpage.activity-stream.showSponsored", false);
+pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+pref("browser.newtabpage.activity-stream.showWeather", false);
+pref("browser.newtabpage.activity-stream.widgets.system.enabled", false);
+pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
+pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+pref("browser.urlbar.trending.featureGate", false);
+pref("browser.urlbar.suggest.trending", false);
+pref("extensions.getAddons.showPane", false);
+pref("extensions.htmlaboutaddons.recommendations.enabled", false);
+pref("browser.ml.enable", false);
+pref("browser.ml.chat.enabled", false);
+pref("browser.ml.linkPreview.enabled", false);
+pref("extensions.ml.enabled", false);
+
+// Remote experiments and onboarding (these contact Mozilla servers)
+pref("messaging-system.rsexperimentloader.enabled", false);
+pref("nimbus.rollouts.enabled", false);
+pref("browser.preonboarding.enabled", false);
+pref("browser.ipProtection.enabled", false);
+
+// History and import promos
+pref("browser.tabs.firefox-view.importHistory.dismissed", true);
+pref("browser.migrate.interactions.history", true);
+pref("browser.migrate.preferences-entrypoint.enabled", false);
+pref("browser.pocket.enabled", false);
+pref("extensions.pocket.enabled", false);
+pref("identity.fxaccounts.enabled", false);
+pref("browser.newtabpage.activity-stream.discoverystream.enabled", false);
+pref("browser.discovery.enabled", false);
+pref("extensions.recommendations.hideNotice", true);
+pref("extensions.getAddons.cache.enabled", false);
+pref("browser.privatebrowsing.promoEnabled", false);
+pref("browser.contentblocking.report.show_mobile_app", false);
+pref("browser.send_pings", false);
+pref("beacon.enabled", false);
+
+// EmberTurtle appearance. Theme: ember | oled | grey | blue. Accent: auto | ember | amber | green | blue | pink | white
+pref("emberturtle.theme", "ember");
+pref("emberturtle.accent", "auto");
+
+// Language: English interface (the base Firefox ships English as its built-in fallback)
+pref("intl.locale.requested", "en-US");
+pref("intl.accept_languages", "en-US, en");
+pref("javascript.use_us_english_locale", false);
