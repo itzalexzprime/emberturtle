@@ -37,12 +37,20 @@ static class Launcher
 
             var sb = new StringBuilder();
             sb.Append("-profile ").Append(Quote(profile));
+            // Two EmberTurtle versions can share one Firefox build. The browser would then keep showing its cached
+            // copy of the old built-in pages, so it is told to drop that cache on the first start of a new version.
+            string versionFile = Path.Combine(here, "VERSION"), seenFile = Path.Combine(profile, "emberturtle-version.txt");
+            string version = ReadOrEmpty(versionFile), seen = ReadOrEmpty(seenFile);
+            bool firstStart = version != seen;
+            if (firstStart) sb.Append(" -purgecaches");
             foreach (string a in args) sb.Append(' ').Append(Quote(a));
 
             var psi = new ProcessStartInfo(core, sb.ToString());
             psi.WorkingDirectory = Path.Combine(here, "app");
             psi.UseShellExecute = false;
             Process.Start(psi);
+            // The browser is already running here. If the note cannot be saved, the cache is dropped once more next time
+            if (firstStart) try { File.WriteAllText(seenFile, version); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             return 0;
         }
         catch (Exception ex)
@@ -50,6 +58,13 @@ static class Launcher
             MessageBox.Show("EmberTurtle could not start.\n\n" + ex.Message, "EmberTurtle", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
+    }
+
+    static string ReadOrEmpty(string file)
+    {
+        try { return File.Exists(file) ? File.ReadAllText(file).Trim() : ""; }
+        catch (IOException) { return ""; }
+        catch (UnauthorizedAccessException) { return ""; }
     }
 
     // Windows argument quoting: backslashes before a quote (or before the closing quote) are doubled,

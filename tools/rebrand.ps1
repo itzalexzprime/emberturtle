@@ -3,7 +3,8 @@
 # Usage: rebrand.ps1 -AppDir <dir with omni.ja> -Assets <assets dir>
 param(
     [Parameter(Mandatory)][string]$AppDir,
-    [Parameter(Mandatory)][string]$Assets
+    [Parameter(Mandatory)][string]$Assets,
+    [Parameter(Mandatory)][string]$Version
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -72,7 +73,43 @@ $brandText = @(
   @{ file = 'localization/en-US/devtools/client/application.ftl'
      find = 'Firefox DevTools error'; put = 'EmberTurtle DevTools error' },
   @{ file = 'localization/en-US/browser/policies/policies-descriptions.ftl'
-     find = 'Disable the Firefox Screenshots feature.'; put = 'Disable the Screenshots feature.' }
+     find = 'Disable the Firefox Screenshots feature.'; put = 'Disable the Screenshots feature.' },
+  # About window: EmberTurtle's version, its own privacy page
+  @{ file = 'localization/en-US/browser/aboutDialog.ftl'
+     find = 'aboutDialog-version = { $version } ({ $bits }-bit)'
+     put  = "aboutDialog-version = $Version, built on Firefox { `$version } ({ `$bits }-bit)" },
+  @{ file = 'chrome/browser/content/browser/aboutDialog.xhtml'
+     find = 'href="https://www.mozilla.org/privacy/firefox/?utm_source=firefox-browser&#38;utm_medium=firefox-desktop&#38;utm_campaign=about-dialog"'
+     put  = 'href="https://github.com/itzalexzprime/emberturtle/blob/main/docs/PRIVACY.md"' },
+  # Settings: our own About page, no sponsors, no data collection page, one list of icons
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.js'
+     find = 'groupIds: ["updates", "support", "newsletter"],'; put = 'groupIds: ["emberturtleVersion", "emberturtleHelp"],' },
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.js'
+     find = 'module: "chrome://browser/content/preferences/config/about-firefox.mjs",'
+     put  = 'module: "chrome://browser/content/preferences/config/emberturtle.mjs",' },
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.js'
+     find = 'groupIds: ["defaultBrowserHome", "startupHome", "homepage", "home"],'
+     put  = 'groupIds: ["defaultBrowserHome", "startupHome", "homepage"],' },
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.js'
+     find = 'groupIds: ["notificationsEntry", "permissions", "dataCollection"],'; put = 'groupIds: ["notificationsEntry", "permissions"],' },
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.js'
+     find = 'groupIds: ["browserIconBasic", "browserIconBonus"],'; put = 'groupIds: ["browserIconBasic"],' },
+  @{ file = 'chrome/browser/content/browser/preferences/preferences.xhtml'
+     find = 'support-page="preferences"'; put = 'href="https://github.com/itzalexzprime/emberturtle/issues/new/choose"' },
+  @{ file = 'chrome/browser/content/browser/preferences/config/appearance.mjs'; find = 'controlAttrs: { badge: "new" },'; put = '' },
+  @{ file = 'moz-src/browser/components/shell/CustomIconManager.sys.mjs'; find = "    gated: true,`n"; put = '' },
+  @{ file = 'moz-src/browser/components/shell/CustomIconManager.sys.mjs'
+     find = "  pride: Object.freeze({`n    iconResourceId: 1106, // IDI_CUSTOM_PRIDE`n    preview: `"chrome://browser/content/icons/pride.ico`",`n    l10nId: `"appearance-browser-icon-pride`",`n  }),`n"; put = '' },
+  # Firefox only updates shortcuts that it made itself. Add the ones EmberTurtle's installer made.
+  @{ file = 'moz-src/browser/components/shell/CustomIconManager.sys.mjs'
+     find = '.map(entry => entry.path);'
+     put  = '.map(entry => entry.path).concat(await ChromeUtils.importESModule("resource://emberturtle/Shortcuts.sys.mjs").Shortcuts.own());' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = '.label = Retro 2004'; put = '.label = Blueberry' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = '.label = Retro 2017'; put = '.label = Moss' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = '.label = Kit'; put = '.label = Sleepy' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = '.label = Pixelated'; put = '.label = Hatchling' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = '.label = Momo'; put = '.label = Hiding' },
+  @{ file = 'localization/en-US/browser/preferences/browserIcon.ftl'; find = "    .description = Created by @heyheymomodraws"; put = '' }
 )
 function Update-BrandText($zip, [string]$name) {
   foreach ($rule in $brandText) {
@@ -174,6 +211,12 @@ foreach ($n in $names) {
     $dim = Get-PngSize (Get-EntryBytes $zip.GetEntry($n))
     Set-ZipEntry $zip $n (New-LogoPng $dim[0] $dim[1]); $changed++; Add-Hit 'about-logo.png'
   }
+  elseif ($n -match '^chrome/browser/content/browser/icons/([a-z0-9-]+)\.ico$') {
+    # Pictures in the icon picker. An icon that EmberTurtle does not offer becomes the plain turtle.
+    $own = Join-Path $Assets "icons\$($Matches[1]).ico"
+    if (-not (Test-Path $own)) { $own = Join-Path $Assets 'emberturtle.ico' }
+    Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes($own)); $changed++; Add-Hit 'icon picker'
+  }
   elseif ($n -eq 'chrome/browser/content/branding/document.ico') {
     Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes((Join-Path $Assets 'emberturtle.ico'))); $changed++; Add-Hit 'document.ico'
   }
@@ -200,6 +243,7 @@ foreach ($n in $names) {
   elseif (Test-Mascot $n) { if (Set-MascotReplacement $zip $n) { $changed++; Add-Hit 'browser mascots' } }
   Update-BrandText $zip $n
 }
+Set-ZipEntry $zip 'chrome/browser/content/browser/preferences/config/emberturtle.mjs' ([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'settings-about.mjs')))
 $zip.Dispose(); $fs.Dispose()
 Write-Host "browser\omni.ja: $changed entries rebranded"
 
@@ -222,7 +266,7 @@ $zip.Dispose(); $fs.Dispose()
 Write-Host "omni.ja: $changed entries rebranded"
 Assert-Hits (@('brand.ftl', 'brand.properties', 'icon16.png', 'icon32.png', 'icon48.png', 'icon64.png', 'icon128.png',
   'about-logo.png', 'document.ico', 'wordmark.svg', 'logo.svg', 'firefox-branding.js', 'preferences.js',
-  'activity-stream.css', 'appstrings.properties', 'browser mascots', 'toolkit mascots', 'brandings.ftl') + @($brandText | ForEach-Object { $_.file }))
+  'activity-stream.css', 'appstrings.properties', 'icon picker', 'browser mascots', 'toolkit mascots', 'brandings.ftl') + @($brandText | ForEach-Object { $_.file }))
 
 # ---- Recolor Firefox's purple/violet (private browsing, promos, tokens) to ember tones.
 # Any color with a hue between 235 and 300 degrees and some saturation keeps its lightness and

@@ -89,11 +89,11 @@
   var updateNote = document.getElementById("updateNote"), updateButton = document.getElementById("update");
   updateButton.addEventListener("click", function () {
     updateButton.disabled = true;
-    updateNote.textContent = "Asking GitHub";
+    updateNote.textContent = "Checking";
     Store.ask("update").then(function (r) {
       updateButton.disabled = false;
       if (r && r.status === "wait") { updateNote.textContent = "Just checked. Try again in a few seconds"; return; }
-      if (!r || r.status === "failed") { updateNote.textContent = "GitHub could not be reached. Check your connection and try again"; return; }
+      if (!r || r.status === "failed") { updateNote.textContent = "Our site could not be reached. Check your connection and try again"; return; }
       if (r.status === "current") { updateNote.textContent = "You have the newest version"; return; }
       updateNote.textContent = "EmberTurtle " + r.latest + " is out. ";
       var link = node("a", "", "Open the download page");

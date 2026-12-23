@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>EmberTurtle help</title>
+<meta name="description" content="Questions and answers about the EmberTurtle browser, and where to report a problem.">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<style>
+  :root { --base: #17120f; --surface: #221a15; --raised: #2c221b; --border: #3a2c22; --text: #f2e8df; --soft: #c9bbae; --ember: #e8742a; --on-ember: #1a0d05; color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--base); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; padding: 32px 24px 96px; }
+  main { max-width: 760px; margin: 0 auto; }
+  .home { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; margin-bottom: 56px; }
+  .home img { width: 32px; height: 32px; }
+  h1 { font-size: 40px; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; }
+  .lead { margin-top: 12px; color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .button { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 12px; background: var(--raised); color: var(--text); font-size: 16px; text-decoration: none; }
+  .button:hover { background: var(--border); }
+  .button.main { background: var(--ember); color: var(--on-ember); }
+  .button.main:hover { background: #f08a45; }
+  #topic { margin-top: 32px; padding: 20px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+  #topic p { color: var(--soft); }
+  #topic a { color: var(--text); display: inline-block; margin-top: 8px; }
+  h2 { font-size: 22px; font-weight: 500; margin: 48px 0 12px; }
+  details { border-top: 1px solid var(--border); }
+  details:last-child { border-bottom: 1px solid var(--border); }
+  summary { padding: 16px 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; color: var(--soft); }
+  details[open] summary::after { content: "\2212"; }
+  details p { padding: 0 0 20px; color: var(--soft); max-width: 64ch; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="./"><img src="assets/icon-64.png" alt=""><span>EmberTurtle</span></a>
+  <h1>Questions and answers</h1>
+  <p class="lead">Can't find it here? Tell us, and we'll fix it or add it.</p>
+  <div class="actions">
+    <a class="button main" href="https://github.com/itzalexzprime/emberturtle/issues/new/choose">Report a problem or share an idea</a>
+    <a class="button" href="https://github.com/itzalexzprime/emberturtle/blob/main/docs/PRIVACY.md">Privacy</a>
+  </div>
+  <div id="topic" hidden>
+    <p>You came here from a setting that is part of Firefox, which EmberTurtle is built on. Mozilla has an article that explains it. Some details can differ in EmberTurtle.</p>
+    <a id="topicLink" rel="noreferrer">Open Mozilla's article</a>
+  </div>
+  <section>
+    <h2>Start page and themes</h2>
+    <details>
+      <summary>How do I make my own theme?</summary>
+      <p>Open a new tab, then Customize, Theme editor. Pick 1 to 5 colors, or press Surprise me. Copy link shares your theme, and a friend pastes the link in the same place.</p>
+    </details>
+    <details>
+      <summary>How do I turn off the turtle, the clock or the animations?</summary>
+      <p>Open a new tab, then Customize, Features. Every extra has its own switch.</p>
+    </details>
+    <details>
+      <summary>How do I change the browser icon?</summary>
+      <p>Settings, Appearance, Browser icon. The icon also changes on the desktop, in the Start menu and on the taskbar. Windows can take a moment to show it.</p>
+    </details>
+    <details>
+      <summary>Why does the turtle's shell not grow?</summary>
+      <p>It counts the trackers that the browser itself blocks. uBlock Origin blocks many before the browser sees them, and those are not counted.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Tabs and workspaces</h2>
+    <details>
+      <summary>How do workspaces work?</summary>
+      <p>Click the name left of the address bar and choose New workspace. Each one shows only its own tabs. Ctrl+Shift+1 to 9 switches between them, and right-clicking a tab moves it.</p>
+    </details>
+    <details>
+      <summary>My tabs seem to be gone</summary>
+      <p>They are probably in another workspace. Click the workspace name to see how many tabs each one has. You can also switch workspaces off in Customize, Features, which shows all tabs again.</p>
+    </details>
+    <details>
+      <summary>How do I get tabs across the top?</summary>
+      <p>Open a new tab, then Customize, Look, Tabs, Horizontal.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Websites</h2>
+    <details>
+      <summary>A website is broken</summary>
+      <p>Click the uBlock Origin icon and press the big power button, then reload. If that does not help, do the same with Privacy Badger. Please report the site too.</p>
+    </details>
+    <details>
+      <summary>A video site says it needs DRM</summary>
+      <p>Choose Enable DRM in the bar at the top, wait a minute and reload the page. EmberTurtle only downloads that component when you allow it.</p>
+    </details>
+    <details>
+      <summary>A site asks for my location, a headset or devices on my network</summary>
+      <p>Only allow it if you trust the site and it needs it, such as a map that shows where you are. To change your answer later, click the icon left of the address, or open Settings, Permissions and data.</p>
+    </details>
+    <details>
+      <summary>A site cannot send me notifications</summary>
+      <p>Notifications work while the site is open in a tab. EmberTurtle keeps no permanent connection to a push server, so they stop when the tab is closed.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Updates and safety</h2>
+    <details>
+      <summary>How do I update?</summary>
+      <p>Settings, About EmberTurtle, Check for updates. Then run the new installer over the old version. Bookmarks and settings stay.</p>
+    </details>
+    <details>
+      <summary>Windows warns about the installer</summary>
+      <p>It is not code-signed yet. Choose More info, then Run anyway. You can compare the file's SHA-256 with the one in the release notes first.</p>
+    </details>
+    <details>
+      <summary>What does EmberTurtle send?</summary>
+      <p>Nothing to us: there is no EmberTurtle server. The privacy page lists every server the browser contacts and why.</p>
+    </details>
+  </section>
+</main>
+<script src="help.js"></script>
+</body>
+</html>

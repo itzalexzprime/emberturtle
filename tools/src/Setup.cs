@@ -95,6 +95,10 @@ static class Sys
         object sh = Activator.CreateInstance(t);
         object l = t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, sh, new object[] { lnk });
         Type lt = l.GetType();
+        // An update must not undo the icon the user picked in Settings
+        string own = Path.Combine(workDir, "app", "emberturtle-core.exe") + ",";
+        string before = File.Exists(lnk) ? lt.InvokeMember("IconLocation", BindingFlags.GetProperty, null, l, null) as string : null;
+        if (before != null && before.StartsWith(own, StringComparison.OrdinalIgnoreCase)) icon = before;
         lt.InvokeMember("TargetPath", BindingFlags.SetProperty, null, l, new object[] { target });
         lt.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, l, new object[] { workDir });
         lt.InvokeMember("IconLocation", BindingFlags.SetProperty, null, l, new object[] { icon });

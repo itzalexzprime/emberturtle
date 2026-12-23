@@ -7,7 +7,7 @@
 # Never touches the source Firefox install or any Firefox profile.
 param(
     [string]$FirefoxDir = 'C:\Program Files\Mozilla Firefox',
-    [string]$Version = '1.1.0',
+    [string]$Version = '1.1.1',
     [string]$OutRoot = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -94,13 +94,15 @@ if ((Get-FileHash $paletteCopy).Hash -ne (Get-FileHash (Join-Path $root 'home\pa
 # 5. English text, then EmberTurtle's names and logos
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'english.ps1') -AppDir $app -CacheDir (Join-Path $dist 'cache')
 if ($LASTEXITCODE -ne 0) { throw 'English text step failed' }
-& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'rebrand.ps1') -AppDir $app -Assets (Join-Path $root 'assets')
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'rebrand.ps1') -AppDir $app -Assets (Join-Path $root 'assets') -Version $Version
 if ($LASTEXITCODE -ne 0) { throw 'rebrand failed' }
 
 # 6. Rename the core executable and give it the turtle icon
 Rename-Item (Join-Path $app 'firefox.exe') 'emberturtle-core.exe'
 Remove-Item (Join-Path $app 'firefox.exe.sig') -ErrorAction SilentlyContinue
-& "$bin\IconPatcher.exe" (Join-Path $app 'emberturtle-core.exe') $ico
+$choice = @{ 1100 = 'retro2004'; 1101 = 'retro2017'; 1102 = 'minimal-dark'; 1103 = 'minimal-light'; 1104 = 'pixelated'; 1105 = 'momo'; 1107 = 'kit' }
+$iconArgs = @($choice.Keys | ForEach-Object { "$_=" + (Join-Path $root "assets\icons\$($choice[$_]).ico") })
+& "$bin\IconPatcher.exe" (Join-Path $app 'emberturtle-core.exe') $ico @iconArgs
 if ($LASTEXITCODE -ne 0) { throw 'icon patch failed' }
 
 # 7. Start page and theme

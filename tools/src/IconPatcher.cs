@@ -1,5 +1,6 @@
 // IconPatcher: replaces every icon group in a Windows .exe with the images of an .ico file.
-// Usage: IconPatcher.exe target.exe icon.ico
+// Usage: IconPatcher.exe target.exe icon.ico [groupId=other.ico ...]
+// Groups named by number get their own picture, all others get icon.ico.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -32,12 +33,9 @@ static class IconPatcher
 
     static bool IsIntId(IntPtr p) { return ((ulong)p.ToInt64()) >> 16 == 0; }
 
-    static int Main(string[] args)
+    static List<Img> ReadIcon(string file)
     {
-        if (args.Length != 2) { Console.Error.WriteLine("usage: IconPatcher target.exe icon.ico"); return 2; }
-        string exe = Path.GetFullPath(args[0]);
-        byte[] ico = File.ReadAllBytes(args[1]);
-
+        byte[] ico = File.ReadAllBytes(file);
         var imgs = new List<Img>();
         int count = BitConverter.ToUInt16(ico, 4);
         for (int i = 0; i < count; i++)
@@ -48,6 +46,20 @@ static class IconPatcher
             im.Data = new byte[len];
             Array.Copy(ico, off, im.Data, 0, len);
             imgs.Add(im);
+        }
+        return imgs;
+    }
+
+    static int Main(string[] args)
+    {
+        if (args.Length < 2) { Console.Error.WriteLine("usage: IconPatcher target.exe icon.ico [groupId=other.ico ...]"); return 2; }
+        string exe = Path.GetFullPath(args[0]);
+        List<Img> standard = ReadIcon(args[1]);
+        var special = new Dictionary<long, List<Img>>();
+        for (int i = 2; i < args.Length; i++)
+        {
+            int eq = args[i].IndexOf('=');
+            special[long.Parse(args[i].Substring(0, eq))] = ReadIcon(args[i].Substring(eq + 1));
         }
 
         // Find existing icon groups (name + language) before opening for update
@@ -67,8 +79,11 @@ static class IconPatcher
         if (upd == IntPtr.Zero) { Console.Error.WriteLine("BeginUpdateResource failed: " + Marshal.GetLastWin32Error()); return 4; }
 
         ushort nextId = 2000;
+        int found = 0;
         foreach (var g in groups)
         {
+            List<Img> imgs = standard;
+            if (IsIntId(g.Key) && special.ContainsKey(g.Key.ToInt64())) { imgs = special[g.Key.ToInt64()]; found++; }
             var dir = new MemoryStream();
             var bw = new BinaryWriter(dir);
             bw.Write((ushort)0); bw.Write((ushort)1); bw.Write((ushort)imgs.Count);
@@ -85,6 +100,7 @@ static class IconPatcher
             byte[] grp = dir.ToArray();
             if (!UpdateResource(upd, RT_GROUP_ICON, g.Key, g.Value, grp, (uint)grp.Length)) { EndUpdateResource(upd, true); Console.Error.WriteLine("group write failed"); return 6; }
         }
+        if (found < special.Count) { EndUpdateResource(upd, true); Console.Error.WriteLine("only " + found + " of " + special.Count + " numbered icon groups exist in this Firefox version"); return 8; }
         if (!EndUpdateResource(upd, false)) { Console.Error.WriteLine("EndUpdateResource failed: " + Marshal.GetLastWin32Error()); return 7; }
         Console.WriteLine("Patched " + groups.Count + " icon group(s) in " + Path.GetFileName(exe));
         return 0;

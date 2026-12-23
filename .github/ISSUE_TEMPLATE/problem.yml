@@ -1,0 +1,32 @@
+name: Report a problem
+description: Something is broken, looks wrong, or a website does not work.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots help. Issues are public, so leave out private information.
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      description: Only if the problem is on one site.
+      placeholder: example.com
+  - type: input
+    id: version
+    attributes:
+      label: EmberTurtle version
+      description: Settings, About EmberTurtle.
+      placeholder: 1.1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10

@@ -16,7 +16,7 @@ def ck(n,ok,info=''):
     global bad; ok=bool(ok) and not str(info).startswith('ERR'); bad+=not ok; print(('ok   ' if ok else 'FAIL ')+n,'' if ok else info,flush=True)
 F=('clock','turtle','animations','clock24','icons','newtab','workspaces')
 def run(m):
-    e=ET(B,{'network.proxy.no_proxies_on':'127.0.0.1'},('api.github.com',))
+    e=ET(B,{'network.proxy.no_proxies_on':'127.0.0.1'},('itzalexzprime.github.io',))
     P=lambda n:e.js('const t=Services.prefs.getPrefType(args[0]);return t==32?Services.prefs.getStringPref(args[0]):t==128?Services.prefs.getBoolPref(args[0]):t==64?Services.prefs.getIntPref(args[0]):null',n)
     try:
         time.sleep(3)

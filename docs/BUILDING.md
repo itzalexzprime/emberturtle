@@ -14,9 +14,10 @@ Visual Studio or a 40 GB toolchain. The build needs about 1 GB of free disk spac
 ```powershell
 # 1. Icons and artwork (only needed if assets/ changed)
 .\tools\make-assets.ps1
+.\tools\make-icons.ps1
 
 # 2. The program folder: dist\release\EmberTurtle
-.\tools\build.ps1 -OutRoot .\dist\release -Version 1.1.0
+.\tools\build.ps1 -OutRoot .\dist\release -Version 1.1.1
 
 # 3. Setup.exe and the portable zip: dist\out
 .\tools\make-installer.ps1 -BuildDir .\dist\release -OutDir .\dist\out
@@ -35,7 +36,7 @@ Visual Studio or a 40 GB toolchain. The build needs about 1 GB of free disk spac
 | Start page | `home/` | Clock, turtle, pins, theme editor. `palette.js` is shared with the browser and the website |
 | English text | `tools/english.ps1` | Only if your Firefox is not English: swaps the remaining foreign text files for the ones in Mozilla's English language pack (0.7 MB, downloaded once, SHA-256 checked) |
 | Rename and rebrand | `tools/rebrand.ps1` | Names, logos, mascots and promo art replaced inside `omni.ja`; purple recolored to ember |
-| Executable icon | `tools/src/IconPatcher.cs` | The turtle on `emberturtle-core.exe` |
+| Executable icon | `tools/src/IconPatcher.cs` | The turtle, and the icons people can choose, on `emberturtle-core.exe` |
 | Launcher | `tools/src/Launcher.cs` | `EmberTurtle.exe`, per-user profile in `%APPDATA%\EmberTurtle` |
 | Installer | `tools/src/Setup.cs` | Wizard, shortcuts, uninstaller, silent mode |
 
@@ -49,6 +50,7 @@ node --test tests\palette.test.js
 python tests\workspaces.py .\dist\release\EmberTurtle
 python tests\startpage.py .\dist\release\EmberTurtle
 python tests\clicks.py .\dist\release\EmberTurtle
+python tests\links.py .\dist\release\EmberTurtle
 ```
 
 Screenshots:

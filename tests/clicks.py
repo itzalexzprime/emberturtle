@@ -5,7 +5,7 @@ B=os.path.abspath(sys.argv[1]); bad=0; EL='element-6066-11e4-a52e-4f735466cecf'
 W='const w=Services.wm.getMostRecentWindow("navigator:browser");const {Workspaces:S}=ChromeUtils.importESModule("resource://emberturtle/Workspaces.sys.mjs");const me=S.windows.get(w);const wait=ms=>new Promise(r=>w.setTimeout(r,ms));'
 def ck(n,ok,info=''):
     global bad; ok=bool(ok) and not str(info).startswith('ERR'); bad+=not ok; print(('ok   ' if ok else 'FAIL ')+n,'' if ok else info,flush=True)
-e=ET(B,{},('api.github.com',))
+e=ET(B,{},('itzalexzprime.github.io',))
 ctx=lambda c:e.cmd('Marionette:SetContext',{'value':c})
 find=lambda q:e.cmd('WebDriver:FindElement',{'using':'css selector','value':q})['value'][EL]
 click=lambda q:e.cmd('WebDriver:ElementClick',{'id':find(q)})

@@ -110,6 +110,24 @@ pref("dom.push.connection.enabled", false);
 pref("media.eme.enabled", false);
 pref("media.gmp-widevinecdm.allow-chromium-update", false);
 
+// Help, "Learn more" and "What's new" open EmberTurtle's own pages. The help page links on to Mozilla's
+// article where a setting comes from Firefox, so nobody lands on Mozilla's site by surprise.
+pref("app.support.baseURL", "https://itzalexzprime.github.io/emberturtle/help.html#");
+pref("app.feedback.baseURL", "https://github.com/itzalexzprime/emberturtle/issues/new/choose");
+pref("app.releaseNotesURL", "https://github.com/itzalexzprime/emberturtle/releases");
+pref("app.releaseNotesURL.aboutDialog", "https://github.com/itzalexzprime/emberturtle/releases");
+pref("app.update.url.manual", "https://github.com/itzalexzprime/emberturtle/releases/latest");
+pref("app.update.url.details", "https://github.com/itzalexzprime/emberturtle/releases");
+pref("browser.contentblocking.report.social.url", "https://itzalexzprime.github.io/emberturtle/help.html#social-media-tracking-report");
+pref("browser.contentblocking.report.cookie.url", "https://itzalexzprime.github.io/emberturtle/help.html#cross-site-tracking-report");
+pref("browser.contentblocking.report.tracker.url", "https://itzalexzprime.github.io/emberturtle/help.html#tracking-content-report");
+pref("browser.contentblocking.report.fingerprinter.url", "https://itzalexzprime.github.io/emberturtle/help.html#fingerprinters-report");
+pref("browser.contentblocking.report.cryptominer.url", "https://itzalexzprime.github.io/emberturtle/help.html#cryptominers-report");
+pref("browser.geolocation.warning.infoURL", "https://itzalexzprime.github.io/emberturtle/help.html");
+pref("browser.xr.warning.infoURL", "https://itzalexzprime.github.io/emberturtle/help.html");
+pref("browser.lna.warning.infoURL", "https://itzalexzprime.github.io/emberturtle/help.html");
+pref("browser.referrals.enabled", false);
+
 // A plain tooltip instead of the large tab preview, which covers the address bar with horizontal tabs
 pref("browser.tabs.hoverPreview.enabled", false);
 

@@ -21,6 +21,9 @@ New-Item -ItemType Directory -Force $OutDir, $work | Out-Null
 # The build's own VERSION file is the only source, so file names and contents always agree
 $Version = [IO.File]::ReadAllText((Join-Path $app 'VERSION')).Trim()
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Bad version '$Version' in $app\VERSION" }
+# The update check in every installed copy reads this file
+$site = (Get-Content (Join-Path $root 'docs\version.json') -Raw | ConvertFrom-Json).latest
+if ($site -ne $Version) { throw "docs\version.json says $site, but this build is $Version. Update it first." }
 $verCs = Join-Path $work 'Version.cs'
 [IO.File]::WriteAllText($verCs, "[assembly: System.Reflection.AssemblyVersion(`"$Version.0`")]`r`n[assembly: System.Reflection.AssemblyFileVersion(`"$Version.0`")]`r`n")
 

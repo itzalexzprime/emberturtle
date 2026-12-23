@@ -25,7 +25,7 @@ This page lists what is switched off and what still connects, so you can check i
 - **Google Safe Browsing** (`safebrowsing.googleapis.com`), to download the list of known dangerous sites. This protects you from phishing and malware. Turn it off in Settings if you prefer.
 - **Video codec check** (`aus5.mozilla.org`, `ciscobinary.openh264.org`), for the H.264 codec that video calls use.
 - **Google's DRM component**, only after you choose to enable DRM on a site that needs it.
-- **GitHub** (`api.github.com`), only when you press **Check for updates** on the start page. It asks for the newest version number.
+- **EmberTurtle's site** (`itzalexzprime.github.io`, hosted by GitHub), only when you press **Check for updates** in Settings or on the start page. It asks for the newest version number.
 - **Your search engine** (DuckDuckGo by default, or Google if you choose it), when you search.
 
 This list comes from logging every connection of a new 1.0.1 profile during its first minute. Contacts that happen later or less often may be missing: please report any you see.

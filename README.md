@@ -21,6 +21,10 @@
   &nbsp;·&nbsp;
   <a href="https://itzalexzprime.github.io/emberturtle/">Website</a>
   &nbsp;·&nbsp;
+  <a href="https://itzalexzprime.github.io/emberturtle/help.html">Help</a>
+  &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+  &nbsp;·&nbsp;
   <a href="docs/INSTALL.md">Setup help</a>
   &nbsp;·&nbsp;
   <a href="docs/PRIVACY.md">Privacy</a>
@@ -40,15 +44,15 @@
 
 ## ⚙️ Usage
 
-1. Download `EmberTurtle-Setup-1.1.0.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
+1. Download `EmberTurtle-Setup-1.1.1.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
 2. Run it. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**.
 3. Press **Install**. It installs for your user only and needs no administrator rights.
 4. Press **Finish**. EmberTurtle opens, and uBlock Origin and Privacy Badger install in the first minute (this needs internet once).
 5. On the start page, press **Customize** to pick a theme, make your own, and switch features on or off.
 
-Prefer no installer? Use `EmberTurtle-Portable-1.1.0.zip`: unzip anywhere and run `EmberTurtle.exe`.
+Prefer no installer? Use `EmberTurtle-Portable-1.1.1.zip`: unzip anywhere and run `EmberTurtle.exe`.
 
-Silent install for scripts: `EmberTurtle-Setup-1.1.0.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
+Silent install for scripts: `EmberTurtle-Setup-1.1.1.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
 
 ## ✨ Why EmberTurtle
 
@@ -68,8 +72,8 @@ Silent install for scripts: `EmberTurtle-Setup-1.1.0.exe /S` (add `/D=D:\Apps\Em
 
 | File | What it is |
 |---|---|
-| `EmberTurtle-Setup-1.1.0.exe` | The installer (and uninstaller). Recommended |
-| `EmberTurtle-Portable-1.1.0.zip` | The same files without an installer |
+| `EmberTurtle-Setup-1.1.1.exe` | The installer (and uninstaller). Recommended |
+| `EmberTurtle-Portable-1.1.1.zip` | The same files without an installer |
 | `EmberTurtle.exe` | The launcher. Starts the browser with your profile in `%APPDATA%\EmberTurtle` |
 | `app\` | The browser itself (Firefox 162.0.2, rebranded) with EmberTurtle's policies and defaults |
 | `home\` | The start page |
@@ -79,7 +83,7 @@ Silent install for scripts: `EmberTurtle-Setup-1.1.0.exe /S` (add `/D=D:\Apps\Em
 ## ☑️ Common questions and problems
 
 ### Windows says "protected your PC"
-The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.1.0.exe -Algorithm SHA256` and compare it with the release notes.
+The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.1.1.exe -Algorithm SHA256` and compare it with the release notes.
 
 ### uBlock Origin or Privacy Badger is missing
 They install on the first run and need an internet connection once. Wait a minute, then open the extensions button in the toolbar. If your network blocks addons.mozilla.org, install them manually from there.
@@ -106,7 +110,7 @@ Click the name left of the address bar (**Main** at first) and choose **New work
 **Settings, Import data**. Your Firefox bookmarks can also be exported as an HTML file and imported.
 
 ### How do I update?
-Automatic updates are off. Press **Customize**, **Features**, **Check for updates** now and then: it asks GitHub for the newest version, only when you press it. Then install the newer release over the old one. Your settings stay.
+Automatic updates are off. Press **Settings, About EmberTurtle, Check for updates** now and then: it asks EmberTurtle's site for the newest version, only when you press it. Then install the newer release over the old one. Your settings stay.
 
 ### How do I uninstall?
 Windows **Settings, Apps, EmberTurtle, Uninstall**. The uninstaller asks whether to also delete your bookmarks, history and settings.
@@ -120,8 +124,11 @@ No. EmberTurtle has its own folder and its own profile (`%APPDATA%\EmberTurtle`)
 ### Some streaming sites do not play video
 Sites with copy protection (DRM) need a component from Google that EmberTurtle does not download by itself. When such a site asks, choose **Enable DRM** in the bar at the top, wait a minute and reload the page. If it still does not play, open an [issue](https://github.com/itzalexzprime/emberturtle/issues) with the site name.
 
+### How do I change the browser icon?
+**Settings, Appearance, Browser icon**. It also changes on the desktop, in the Start menu and on the taskbar.
+
 ### I did not find my problem
-Open an [issue](https://github.com/itzalexzprime/emberturtle/issues) and say what you did, what you expected and what happened. Screenshots help.
+More answers are on the [help page](https://itzalexzprime.github.io/emberturtle/help.html). Otherwise open an [issue](https://github.com/itzalexzprime/emberturtle/issues) and say what you did, what you expected and what happened. Screenshots help.
 
 ## 🎨 Themes and customizing
 

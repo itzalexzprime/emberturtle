@@ -1,17 +1,18 @@
-// Looks up the newest release on GitHub, only when the user presses the button.
+// Looks up the newest version, only when the user presses the button. It reads a small file on EmberTurtle's
+// site (GitHub Pages). GitHub's API would refuse people who share an internet address with many others.
 // It never downloads or starts anything.
 const { setTimeout, clearTimeout } = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
 
 const TIMEOUT = 15000;
 const PAUSE = 5000;
-const LATEST = "https://api.github.com/repos/itzalexzprime/emberturtle/releases/latest";
+const LATEST = "https://itzalexzprime.github.io/emberturtle/version.json";
 
-async function newestTag() {
+async function newestVersion() {
   const response = await fetch(LATEST, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", redirect: "error" });
   if (!response.ok) {
-    throw new Error(`GitHub answered ${response.status}`);
+    throw new Error(`the site answered ${response.status}`);
   }
-  return (await response.json()).tag_name;
+  return (await response.json()).latest;
 }
 
 async function withTimeout(promise) {
@@ -35,7 +36,7 @@ export const Updates = {
     }
     lastCheck = Date.now();
     try {
-      const latest = /^v?(\d{1,4}\.\d{1,4}\.\d{1,4})$/.exec(await withTimeout(newestTag()))?.[1];
+      const latest = /^v?(\d{1,4}\.\d{1,4}\.\d{1,4})$/.exec(await withTimeout(newestVersion()))?.[1];
       if (!latest) {
         return { status: "failed" };
       }

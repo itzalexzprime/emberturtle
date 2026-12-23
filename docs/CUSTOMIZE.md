@@ -40,6 +40,11 @@ Click the workspace name left of the address bar to switch, add, rename or remov
 Right-click a tab for **Move to workspace**. Pinned tabs show in every workspace. Private windows have no workspaces.
 With more than one workspace, closing the last tab opens a new one instead of closing the window, so hidden tabs stay safe.
 
+## Browser icon
+
+**Settings, Appearance, Browser icon** has seven icons. Your choice also shows on the desktop, in the Start menu and on the
+taskbar. Windows can take a moment to refresh them.
+
 ## Pinned sites
 
 **Add site** adds one, and the cross removes it (with Undo). Drag pins to reorder them, or press **Alt+Left** and **Alt+Right**.

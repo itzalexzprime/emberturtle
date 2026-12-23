@@ -29,7 +29,7 @@ class Proxy:
         finally: c.close()
 class ET:
     def __init__(s,build,prefs={},allow=(),url=None,prof=None):
-        s.px=Proxy(allow); s.prof=prof or os.path.join(SC,'prof-'+uuid.uuid4().hex[:6]); os.makedirs(s.prof+'/chrome',exist_ok=True)
+        build=os.path.abspath(build); s.px=Proxy(allow); s.prof=prof or os.path.join(SC,'prof-'+uuid.uuid4().hex[:6]); os.makedirs(s.prof+'/chrome',exist_ok=True)
         for f in os.listdir(build+'/skeleton/chrome'): shutil.copy(build+'/skeleton/chrome/'+f,s.prof+'/chrome/')
         q=socket.create_server(('127.0.0.1',0)); port=q.getsockname()[1]; q.close()
         P={'network.proxy.type':1,'network.proxy.http':'127.0.0.1','network.proxy.http_port':s.px.port,'network.proxy.ssl':'127.0.0.1','network.proxy.ssl_port':s.px.port,'marionette.port':port}; P.update(prefs)

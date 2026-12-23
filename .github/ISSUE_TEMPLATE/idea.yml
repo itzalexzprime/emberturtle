@@ -1,0 +1,11 @@
+name: Share an idea
+description: Something you would like EmberTurtle to do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is your idea?
+      description: What would it help you do?
+    validations:
+      required: true
