@@ -3,8 +3,7 @@
 # Usage: make-installer.ps1 -BuildDir <folder containing EmberTurtle\> -OutDir <folder for results>
 param(
     [Parameter(Mandatory)][string]$BuildDir,
-    [Parameter(Mandatory)][string]$OutDir,
-    [string]$Version = '1.0.0'
+    [Parameter(Mandatory)][string]$OutDir
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -19,13 +18,18 @@ $app   = Join-Path $BuildDir 'EmberTurtle'
 $work  = Join-Path $OutDir 'work'
 if (-not (Test-Path (Join-Path $app 'EmberTurtle.exe'))) { throw "No built EmberTurtle in $app" }
 New-Item -ItemType Directory -Force $OutDir, $work | Out-Null
+# The build's own VERSION file is the only source, so file names and contents always agree
+$Version = [IO.File]::ReadAllText((Join-Path $app 'VERSION')).Trim()
+if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Bad version '$Version' in $app\VERSION" }
+$verCs = Join-Path $work 'Version.cs'
+[IO.File]::WriteAllText($verCs, "[assembly: System.Reflection.AssemblyVersion(`"$Version.0`")]`r`n[assembly: System.Reflection.AssemblyFileVersion(`"$Version.0`")]`r`n")
 
 function Invoke-Csc([string[]]$a) { & $csc /nologo @a; if ($LASTEXITCODE -ne 0) { throw "csc failed" } }
 $refs = @('/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll', '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll')
 
 # 1. Uninstaller (small)
 $un = Join-Path $work 'uninstall.exe'
-Invoke-Csc (@('/target:winexe', '/optimize+', "/out:$un", "/win32icon:$ico", "/win32manifest:$mani", '/define:UNINSTALLER') + $refs + @($src))
+Invoke-Csc (@('/target:winexe', '/optimize+', "/out:$un", "/win32icon:$ico", "/win32manifest:$mani", '/define:UNINSTALLER') + $refs + @($src, $verCs))
 
 # 2. Payload zip with forward-slash entry names (portable and tolerant for any reader)
 $zipPath = Join-Path $work 'payload.zip'
@@ -44,7 +48,7 @@ $payloadMB = [math]::Round((Get-Item $zipPath).Length / 1MB)
 # 3. Setup.exe carrying payload and uninstaller
 $setup = Join-Path $OutDir "EmberTurtle-Setup-$Version.exe"
 Invoke-Csc (@('/target:winexe', '/optimize+', "/out:$setup", "/win32icon:$ico", "/win32manifest:$mani",
-              "/resource:$zipPath,payload.zip", "/resource:$un,uninstall.exe") + $refs + @($src))
+              "/resource:$zipPath,payload.zip", "/resource:$un,uninstall.exe") + $refs + @($src, $verCs))
 
 # 4. Portable zip (same payload, renamed)
 Copy-Item $zipPath (Join-Path $OutDir "EmberTurtle-Portable-$Version.zip") -Force

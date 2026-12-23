@@ -28,7 +28,7 @@ foreach ($p in $pages) {
     Copy-Item "$skel\*" (Join-Path $prof 'chrome') -Force
     $prefs = "user_pref(`"network.proxy.type`", 1);`r`nuser_pref(`"network.proxy.http`", `"127.0.0.1`");`r`nuser_pref(`"network.proxy.http_port`", 9);`r`nuser_pref(`"network.proxy.ssl`", `"127.0.0.1`");`r`nuser_pref(`"network.proxy.ssl_port`", 9);`r`n"
     [IO.File]::WriteAllText((Join-Path $prof 'user.js'), $prefs, (New-Object System.Text.UTF8Encoding($false)))
-    Start-Process $core -ArgumentList (@('-profile', $prof, '-no-remote') + $p.args)
+    Start-Process $core -ArgumentList (@('-profile', "`"$prof`"", '-no-remote') + $p.args)
     Start-Sleep -Seconds $WaitSeconds
     try {
         & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'capture-window.ps1') -ProfileMatch $prof -OutFile (Join-Path $shots ("page-" + $p.name + ".png"))

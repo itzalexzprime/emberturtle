@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Download `EmberTurtle-Setup-1.0.0.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
+1. Download `EmberTurtle-Setup-1.0.1.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
 2. Double-click it. Choose a folder (the default is `%LOCALAPPDATA%\Programs\EmberTurtle`), keep or clear the
    shortcut boxes, and press **Install**.
 3. Press **Finish**. EmberTurtle starts, and uBlock Origin and Privacy Badger install in the first minute
@@ -20,7 +20,7 @@ The installer is not code-signed yet, so Windows SmartScreen shows a blue warnin
 You can check that the file is the one published here before running it. In PowerShell:
 
 ```powershell
-Get-FileHash .\EmberTurtle-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\EmberTurtle-Setup-1.0.1.exe -Algorithm SHA256
 ```
 
 The expected value is in the release notes.
@@ -28,16 +28,16 @@ The expected value is in the release notes.
 ## Silent install (for scripts)
 
 ```powershell
-.\EmberTurtle-Setup-1.0.0.exe /S                      # default folder
-.\EmberTurtle-Setup-1.0.0.exe /S /D=D:\Apps\EmberTurtle  # custom folder
-.\EmberTurtle-Setup-1.0.0.exe /S /nodesktop /nomenu   # skip shortcuts
+.\EmberTurtle-Setup-1.0.1.exe /S                      # default folder
+.\EmberTurtle-Setup-1.0.1.exe /S /D=D:\Apps\EmberTurtle  # custom folder
+.\EmberTurtle-Setup-1.0.1.exe /S /nodesktop /nomenu   # skip shortcuts
 ```
 
 Exit code `0` means success, `3` means EmberTurtle is running from that folder.
 
 ## Portable zip
 
-`EmberTurtle-Portable-1.0.0.zip` contains the same files. Unzip anywhere and run `EmberTurtle.exe`.
+`EmberTurtle-Portable-1.0.1.zip` contains the same files. Unzip anywhere and run `EmberTurtle.exe`.
 Settings are stored in `%APPDATA%\EmberTurtle`, not in the folder.
 
 ## Uninstall
@@ -51,7 +51,7 @@ bookmarks and history. Silent: `Uninstall.exe /S` (keeps your data) or `Uninstal
 |---|---|
 | Program | `%LOCALAPPDATA%\Programs\EmberTurtle` |
 | Your profile (settings, bookmarks, history) | `%APPDATA%\EmberTurtle\Profile` |
-| Cache | `%LOCALAPPDATA%\EmberTurtle` |
+| Cache | `%APPDATA%\EmberTurtle\Profile\cache2` |
 
 ## Troubleshooting
 

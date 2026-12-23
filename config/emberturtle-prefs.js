@@ -99,6 +99,20 @@ pref("browser.contentblocking.report.show_mobile_app", false);
 pref("browser.send_pings", false);
 pref("beacon.enabled", false);
 
+// Country lookup for search defaults (contacts location.services.mozilla.com). The search engine is fixed by policy.
+pref("browser.region.update.enabled", false);
+pref("browser.region.network.url", "");
+
+// Push messages keep a permanent connection to push.services.mozilla.com. Notifications from open tabs still work.
+pref("dom.push.connection.enabled", false);
+
+// DRM (Widevine, downloaded from Google) is fetched only after the user allows it on a site that needs it
+pref("media.eme.enabled", false);
+pref("media.gmp-widevinecdm.allow-chromium-update", false);
+
+// A plain tooltip instead of the large tab preview, which covers the address bar with horizontal tabs
+pref("browser.tabs.hoverPreview.enabled", false);
+
 // EmberTurtle appearance. Theme: ember | oled | grey | blue. Accent: auto | ember | amber | green | blue | pink | white
 pref("emberturtle.theme", "ember");
 pref("emberturtle.accent", "auto");

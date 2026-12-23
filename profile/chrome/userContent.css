@@ -1,31 +1,89 @@
-/* Built-in about: pages follow the EmberTurtle palette (Ember). */
+/* Palettes: the same values as userChrome.css, switched by the same preferences. */
 @-moz-document url-prefix("about:") {
   :root {
-    --in-content-page-background: #17120f !important;
-    --in-content-page-color: #f2e8df !important;
-    --in-content-box-background: #221a15 !important;
-    --in-content-box-border-color: #3a2c22 !important;
-    --in-content-primary-button-background: #e8742a !important;
-    --in-content-primary-button-background-hover: #f08a45 !important;
-    --in-content-primary-button-background-active: #d9631a !important;
-    --in-content-primary-button-text-color: #1a0d05 !important;
-    --in-content-accent-color: #e8742a !important;
-    --in-content-link-color: #f2a65a !important;
-    --in-content-item-selected: #2c221b !important;
-    --in-content-item-selected-text: #f2e8df !important;
-    --in-content-focus-outline-color: #e8742a !important;
-    --color-accent-primary: #e8742a !important;
-    --color-accent-primary-hover: #f08a45 !important;
-    --color-accent-primary-active: #d9631a !important;
-    --background-color-canvas: #17120f !important;
-    --background-color-box: #221a15 !important;
-    --button-background-color-primary: #e8742a !important;
-    --button-text-color-primary: #1a0d05 !important;
-    --text-color-accent-primary: #f2a65a !important;
-    --page-nav-button-background-color-selected: #2c221b !important;
-    --page-nav-button-text-color-selected: #f2e8df !important;
-    --page-nav-button-indicator-background-color: #e8742a !important;
-    --border-color-selected: #3a2c22 !important;
+    --et-base: #17120f;
+    --et-surface: #221a15;
+    --et-raised: #2c221b;
+    --et-border: #3a2c22;
+    --et-text: #f2e8df;
+    --et-accent: #e8742a;
+    --et-on-accent: #1a0d05;
+  }
+}
+@media -moz-pref("emberturtle.theme", "oled") {
+  @-moz-document url-prefix("about:") {
+    :root {
+      --et-base: #000000;
+      --et-surface: #0b0b0b;
+      --et-raised: #151515;
+      --et-border: #242424;
+      --et-text: #ededed;
+      --et-accent: #e8742a;
+      --et-on-accent: #1a0d05;
+    }
+  }
+}
+@media -moz-pref("emberturtle.theme", "grey") {
+  @-moz-document url-prefix("about:") {
+    :root {
+      --et-base: #1e1f22;
+      --et-surface: #2a2b2f;
+      --et-raised: #35363b;
+      --et-border: #46474d;
+      --et-text: #ececee;
+      --et-accent: #e0e2e7;
+      --et-on-accent: #17181a;
+    }
+  }
+}
+@media -moz-pref("emberturtle.theme", "blue") {
+  @-moz-document url-prefix("about:") {
+    :root {
+      --et-base: #0f1722;
+      --et-surface: #162131;
+      --et-raised: #1e2d44;
+      --et-border: #2b3e5c;
+      --et-text: #e8eff9;
+      --et-accent: #4c9bff;
+      --et-on-accent: #0b111a;
+    }
+  }
+}
+@media -moz-pref("emberturtle.accent", "ember") { @-moz-document url-prefix("about:") { :root { --et-accent: #e8742a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "amber") { @-moz-document url-prefix("about:") { :root { --et-accent: #f2a65a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "green") { @-moz-document url-prefix("about:") { :root { --et-accent: #3fb27f; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "blue") { @-moz-document url-prefix("about:") { :root { --et-accent: #4c9bff; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "pink") { @-moz-document url-prefix("about:") { :root { --et-accent: #e5619a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "white") { @-moz-document url-prefix("about:") { :root { --et-accent: #f2f2f2; --et-on-accent: #1a0d05; } } }
+
+/* Built-in about: pages follow the chosen EmberTurtle theme. */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: var(--et-base) !important;
+    --in-content-page-color: var(--et-text) !important;
+    --in-content-box-background: var(--et-surface) !important;
+    --in-content-box-border-color: var(--et-border) !important;
+    --in-content-primary-button-background: var(--et-accent) !important;
+    --in-content-primary-button-background-hover: var(--et-accent) !important;
+    --in-content-primary-button-background-active: var(--et-accent) !important;
+    --in-content-primary-button-text-color: var(--et-on-accent) !important;
+    --in-content-accent-color: var(--et-accent) !important;
+    --in-content-link-color: var(--et-accent) !important;
+    --in-content-item-selected: var(--et-raised) !important;
+    --in-content-item-selected-text: var(--et-text) !important;
+    --in-content-focus-outline-color: var(--et-accent) !important;
+    --color-accent-primary: var(--et-accent) !important;
+    --color-accent-primary-hover: var(--et-accent) !important;
+    --color-accent-primary-active: var(--et-accent) !important;
+    --background-color-canvas: var(--et-base) !important;
+    --background-color-box: var(--et-surface) !important;
+    --button-background-color-primary: var(--et-accent) !important;
+    --button-text-color-primary: var(--et-on-accent) !important;
+    --text-color-accent-primary: var(--et-accent) !important;
+    --page-nav-button-background-color-selected: var(--et-raised) !important;
+    --page-nav-button-text-color-selected: var(--et-text) !important;
+    --page-nav-button-indicator-background-color: var(--et-accent) !important;
+    --border-color-selected: var(--et-border) !important;
   }
 }
 
@@ -33,10 +91,10 @@
 @-moz-document url-prefix("about:preferences") {
   /* Set on the element itself: values set on :root are overridden by the component's own :host rules */
   moz-page-nav-button {
-    --page-nav-button-background-color-selected: #2c221b !important;
-    --page-nav-button-text-color-selected: #f2e8df !important;
-    --page-nav-button-indicator-background-color: #e8742a !important;
-    --border-color-selected: #3a2c22 !important;
+    --page-nav-button-background-color-selected: var(--et-raised) !important;
+    --page-nav-button-text-color-selected: var(--et-text) !important;
+    --page-nav-button-indicator-background-color: var(--et-accent) !important;
+    --border-color-selected: var(--et-border) !important;
   }
   #policies-container,
   #policies-container-content,
@@ -48,6 +106,7 @@
   #category-sync-group,
   moz-page-nav-button[view="paneSync"],
   #paneSync,
+  moz-page-nav-button[view="paneAi"],
   #syncGroup,
   #fxaGroup,
   #defaultBrowserBox,

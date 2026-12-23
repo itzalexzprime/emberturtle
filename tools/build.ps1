@@ -7,7 +7,7 @@
 # Never touches the source Firefox install or any Firefox profile.
 param(
     [string]$FirefoxDir = 'C:\Program Files\Mozilla Firefox',
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.0.1',
     [string]$OutRoot = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -44,12 +44,22 @@ $remove = @(
     'crashreporter.exe','pingsender.exe','default-browser-agent.exe','maintenanceservice.exe',
     'maintenanceservice_installer.exe','updater.exe','updater.ini','update-settings.ini',
     'installation_telemetry.json','update_telemetry.json','install.log','private_browsing.exe',
-    'private_browsing.VisualElementsManifest.xml','uninstall','crashreporter.ini'
+    'private_browsing.VisualElementsManifest.xml','uninstall','crashreporter.ini',
+    # Firefox's own launcher, update leftovers, Start menu tiles, and the Chrome-to-Firefox bridge
+    'desktop-launcher','tobedeleted','postSigningData','precomplete','removed-files',
+    'firefox.VisualElementsManifest.xml','browser\VisualElements','nmhproxy.exe',
+    'browser\components\shell\assets\kit.gif',
+    # Local AI engine. AI features are blocked by policy, and page translation does not use these
+    'mozinference.dll','onnxruntime.dll'
 )
 foreach ($r in $remove) {
     $p = Join-Path $app $r
     if (Test-Path $p) { Remove-Item $p -Recurse -Force }
 }
+
+# Firefox opens this mascot PDF in its "default PDF reader" prompt: use the plain page instead
+$pdf = Join-Path $app 'browser\confused_fox.pdf'
+if (Test-Path $pdf) { Copy-Item (Join-Path $app 'browser\blank.pdf') $pdf -Force }
 
 # 4. Configuration: policies, default prefs, autoconfig
 $dist2 = Join-Path $app 'distribution'
@@ -74,7 +84,9 @@ $cfgBody = [IO.File]::ReadAllText((Join-Path $root 'config\emberturtle.cfg'), $u
 # The first line of an autoconfig file must be a comment
 [IO.File]::WriteAllText((Join-Path $app 'emberturtle.cfg'), ($cfgBody.TrimEnd() + "`r`n`r`n" + $prefsCfg), $utf8)
 
-# 5. Rebrand names and logos
+# 5. English text, then EmberTurtle's names and logos
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'english.ps1') -AppDir $app -CacheDir (Join-Path $dist 'cache')
+if ($LASTEXITCODE -ne 0) { throw 'English text step failed' }
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'rebrand.ps1') -AppDir $app -Assets (Join-Path $root 'assets')
 if ($LASTEXITCODE -ne 0) { throw 'rebrand failed' }
 

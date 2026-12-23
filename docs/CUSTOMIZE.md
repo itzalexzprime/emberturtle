@@ -24,7 +24,7 @@ DuckDuckGo is the default. The start page has its own setting, **Start page sear
 
 ## Tabs
 
-**Vertical** tabs sit in a sidebar on the left. **Horizontal** tabs sit across the top, like a classic browser.
+**Vertical** tabs sit in a sidebar on the left. **Horizontal** tabs sit across the top, like a classic browser, and the icon strip on the left is hidden. History and bookmarks are still in the menu.
 
 ## Density and bookmarks bar
 

@@ -16,10 +16,10 @@ Visual Studio or a 40 GB toolchain. The build needs about 1 GB of free disk spac
 .\tools\make-assets.ps1
 
 # 2. The program folder: dist\release\EmberTurtle
-.\tools\build.ps1 -OutRoot .\dist\release -Version 1.0.0
+.\tools\build.ps1 -OutRoot .\dist\release -Version 1.0.1
 
 # 3. Setup.exe and the portable zip: dist\out
-.\tools\make-installer.ps1 -BuildDir .\dist\release -OutDir .\dist\out -Version 1.0.0
+.\tools\make-installer.ps1 -BuildDir .\dist\release -OutDir .\dist\out
 ```
 
 ## What the build does
@@ -31,6 +31,7 @@ Visual Studio or a 40 GB toolchain. The build needs about 1 GB of free disk spac
 | Policies | `config/policies.json` | Telemetry, AI, accounts, promos off. Extensions force-installed |
 | Default settings | `config/emberturtle-prefs.js` | Applied with autoconfig after Firefox's own defaults |
 | Start page and settings hook | `config/emberturtle.cfg` | New tab page, theme switching |
+| English text | `tools/english.ps1` | Only if your Firefox is not English: swaps the remaining foreign text files for the ones in Mozilla's English language pack (0.7 MB, downloaded once, SHA-256 checked) |
 | Rename and rebrand | `tools/rebrand.ps1` | Names, logos, mascots and promo art replaced inside `omni.ja`; purple recolored to ember |
 | Executable icon | `tools/src/IconPatcher.cs` | The turtle on `emberturtle-core.exe` |
 | Launcher | `tools/src/Launcher.cs` | `EmberTurtle.exe`, per-user profile in `%APPDATA%\EmberTurtle` |

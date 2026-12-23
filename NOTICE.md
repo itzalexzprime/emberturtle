@@ -4,14 +4,14 @@ EmberTurtle is an independent project. It is **not affiliated with or endorsed b
 
 ## Firefox (Mozilla Public License 2.0)
 
-EmberTurtle's browser engine and application files come from **Mozilla Firefox 162.0**
-(BuildID `20261202184225`, source revision `5edea51bc9616b29e820e8c724a5b003c1db90c1`),
+EmberTurtle's browser engine and application files come from **Mozilla Firefox 162.0.2**
+(BuildID `20261218144139`, source revision `b9752a64d66f3a56ba7c6ae2811da23650f41a50`),
 licensed under the Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/).
 
 The complete corresponding source code of that Firefox version:
 
-- Source archive: https://archive.mozilla.org/pub/firefox/releases/162.0/source/firefox-162.0.source.tar.xz
-- Revision: https://hg.mozilla.org/releases/mozilla-release/rev/5edea51bc9616b29e820e8c724a5b003c1db90c1
+- Source archive: https://archive.mozilla.org/pub/firefox/releases/162.0.2/source/firefox-162.0.2.source.tar.xz
+- Revision: https://hg.mozilla.org/releases/mozilla-release/rev/b9752a64d66f3a56ba7c6ae2811da23650f41a50
 
 EmberTurtle modifies files that are covered by the MPL: it rewrites names, logos and illustrations
 and recolors styles inside `omni.ja`, edits one script (`preferences.js`) and one preference file,

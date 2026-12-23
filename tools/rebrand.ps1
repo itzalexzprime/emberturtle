@@ -43,6 +43,45 @@ function Set-ZipEntry($zip, [string]$name, [byte[]]$bytes) {
   $s = $e.Open(); $s.Write($bytes, 0, $bytes.Length); $s.Close()
 }
 
+# Every rule that matters reports here. A rule that never matched means Firefox changed its files:
+# the build stops instead of shipping a half-rebranded browser.
+$script:hits = @{}
+function Add-Hit([string]$rule) { $script:hits[$rule] = 1 + [int]$script:hits[$rule] }
+function Assert-Hits([string[]]$rules) {
+  $missing = @($rules | Where-Object { -not $script:hits.ContainsKey($_) })
+  if ($missing.Count) { throw "Rebranding found nothing to change for: $($missing -join ', '). Check these rules against this Firefox version." }
+}
+function Get-EntryText($zip, [string]$name) {
+  $sr = New-Object IO.StreamReader($zip.GetEntry($name).Open(), $utf8)
+  try { return $sr.ReadToEnd() } finally { $sr.Close() }
+}
+function Edit-Text([string]$text, [string]$find, [string]$replace, [string]$where) {
+  if (-not $text.Contains($find)) { throw "Rebranding: '$find' not found in $where. Check this rule against this Firefox version." }
+  return $text.Replace($find, $replace)
+}
+
+# Sentences that stop being true, or still say Firefox, once the browser is called EmberTurtle.
+# Statements about Mozilla that stay true (its add-on policies, its certificate list) are kept.
+$brandText = @(
+  @{ file = 'localization/en-US/toolkit/neterror/certError.ftl'
+     find = '{ -brand-short-name } is backed by the non-profit Mozilla, which administers a completely open certificate authority (CA) store.'
+     put  = '{ -brand-short-name } uses the certificate authority (CA) store run by the non-profit Mozilla, which is completely open.' },
+  @{ file = 'localization/en-US/browser/newtab/onboarding.ftl'
+     find = 'Thank you for using { -brand-short-name }, backed by the Mozilla Foundation.'
+     put  = 'Thank you for using { -brand-short-name }.' },
+  @{ file = 'localization/en-US/devtools/client/application.ftl'
+     find = 'Firefox DevTools error'; put = 'EmberTurtle DevTools error' },
+  @{ file = 'localization/en-US/browser/policies/policies-descriptions.ftl'
+     find = 'Disable the Firefox Screenshots feature.'; put = 'Disable the Screenshots feature.' }
+)
+function Update-BrandText($zip, [string]$name) {
+  foreach ($rule in $brandText) {
+    if ($rule.file -ne $name) { continue }
+    Set-ZipEntry $zip $name ($utf8.GetBytes((Edit-Text (Get-EntryText $zip $name) $rule.find $rule.put $name)))
+    Add-Hit $name
+  }
+}
+
 function Get-EntryBytes($entry) {
   $ms = New-Object System.IO.MemoryStream
   $s = $entry.Open(); $s.CopyTo($ms); $s.Close()
@@ -121,40 +160,45 @@ $zip = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.Z
 $names = @($zip.Entries | ForEach-Object { $_.FullName })
 $changed = 0
 foreach ($n in $names) {
-  if ($n -match '^localization/[^/]+/branding/brand\.ftl$') { Set-ZipEntry $zip $n ($utf8.GetBytes($brandFtl)); $changed++ }
-  elseif ($n -match '^chrome/[^/]+/locale/branding/brand\.properties$') { Set-ZipEntry $zip $n ($utf8.GetBytes($brandProps)); $changed++ }
+  if ($n -match '^localization/[^/]+/branding/brand\.ftl$') { Set-ZipEntry $zip $n ($utf8.GetBytes($brandFtl)); $changed++; Add-Hit 'brand.ftl' }
+  elseif ($n -match '^chrome/[^/]+/locale/branding/brand\.properties$') { Set-ZipEntry $zip $n ($utf8.GetBytes($brandProps)); $changed++; Add-Hit 'brand.properties' }
+  elseif ($n -match '^chrome/[^/]+/locale/browser/appstrings\.properties$') {
+    # Only the messages after the "=", never the names before it
+    $t = [regex]::Replace((Get-EntryText $zip $n), '(?m)(?<=^[^#=\r\n]+=.*)Firefox', 'EmberTurtle')
+    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++; Add-Hit 'appstrings.properties'
+  }
   elseif ($n -match '^chrome/browser/content/branding/icon(16|32|48|64|128)\.png$') {
-    Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes((Join-Path $Assets "icon-$($Matches[1]).png"))); $changed++
+    Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes((Join-Path $Assets "icon-$($Matches[1]).png"))); $changed++; Add-Hit "icon$($Matches[1]).png"
   }
   elseif ($n -match '^chrome/browser/content/branding/(about-logo|about-logo-private|about)(@2x)?\.png$') {
     $dim = Get-PngSize (Get-EntryBytes $zip.GetEntry($n))
-    Set-ZipEntry $zip $n (New-LogoPng $dim[0] $dim[1]); $changed++
+    Set-ZipEntry $zip $n (New-LogoPng $dim[0] $dim[1]); $changed++; Add-Hit 'about-logo.png'
   }
   elseif ($n -eq 'chrome/browser/content/branding/document.ico') {
-    Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes((Join-Path $Assets 'emberturtle.ico'))); $changed++
+    Set-ZipEntry $zip $n ([IO.File]::ReadAllBytes((Join-Path $Assets 'emberturtle.ico'))); $changed++; Add-Hit 'document.ico'
   }
-  elseif ($n -match 'wordmark\.svg$') { Set-ZipEntry $zip $n ($utf8.GetBytes($wordmarkSvg)); $changed++ }
+  elseif ($n -match 'wordmark\.svg$') { Set-ZipEntry $zip $n ($utf8.GetBytes($wordmarkSvg)); $changed++; Add-Hit 'wordmark.svg' }
   elseif ($n -match '(branding/about-logo\.svg|branding/document_pdf\.svg|browser/logos/firefox\.svg|browser/logos/share-firefox\.svg|classic/browser/sidebar/firefox\.svg|classic/browser/window-firefox\.svg|builtin-addons/newtab/data/data/content/assets/firefox\.svg)$') {
-    Set-ZipEntry $zip $n ($utf8.GetBytes($turtleSvg)); $changed++
+    Set-ZipEntry $zip $n ($utf8.GetBytes($turtleSvg)); $changed++; Add-Hit 'logo.svg'
   }
   elseif ($n -eq 'defaults/preferences/firefox-branding.js') {
-    $e = $zip.GetEntry($n); $sr = New-Object IO.StreamReader($e.Open()); $t = $sr.ReadToEnd(); $sr.Close()
-    $t = $t -replace 'pref\("startup\.homepage_welcome_url", "about:welcome"\);', 'pref("startup.homepage_welcome_url", "");'
-    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++
+    $t = Edit-Text (Get-EntryText $zip $n) 'pref("startup.homepage_welcome_url", "about:welcome");' 'pref("startup.homepage_welcome_url", "");' $n
+    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++; Add-Hit 'firefox-branding.js'
   }
   elseif ($n -eq 'chrome/browser/content/browser/preferences/preferences.js') {
     # Settings opens on the Sync/account pane by default in this Firefox version. EmberTurtle has no accounts.
-    $e = $zip.GetEntry($n); $sr = New-Object IO.StreamReader($e.Open()); $t = $sr.ReadToEnd(); $sr.Close()
-    $t = $t.Replace('? "paneSync"', '? "paneHome"').Replace('redesignEnabled ? "sync" : "general"', 'redesignEnabled ? "home" : "general"')
-    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++
+    $t = Edit-Text (Get-EntryText $zip $n) '? "paneSync"' '? "paneHome"' $n
+    $t = Edit-Text $t 'redesignEnabled ? "sync" : "general"' 'redesignEnabled ? "home" : "general"' $n
+    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++; Add-Hit 'preferences.js'
   }
   elseif ($n -match 'builtin-addons/newtab/data/css/(nova/)?activity-stream\.css$') {
     # New-tab page: a bigger logo and wordmark
-    $e = $zip.GetEntry($n); $sr = New-Object IO.StreamReader($e.Open()); $t = $sr.ReadToEnd(); $sr.Close()
+    $t = Get-EntryText $zip $n
     $t += "`n.logo-and-wordmark{gap:20px !important}`n.logo-and-wordmark .logo{width:112px !important;height:112px !important;background-size:112px !important}`n.logo-and-wordmark .wordmark{width:280px !important;height:56px !important;background-size:contain !important;background-repeat:no-repeat !important;margin-inline-start:0 !important}`n"
-    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++
+    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++; Add-Hit 'activity-stream.css'
   }
-  elseif (Test-Mascot $n) { if (Set-MascotReplacement $zip $n) { $changed++ } }
+  elseif (Test-Mascot $n) { if (Set-MascotReplacement $zip $n) { $changed++; Add-Hit 'browser mascots' } }
+  Update-BrandText $zip $n
 }
 $zip.Dispose(); $fs.Dispose()
 Write-Host "browser\omni.ja: $changed entries rebranded"
@@ -166,14 +210,19 @@ $zip = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.Z
 $changed = 0
 foreach ($n in @($zip.Entries | ForEach-Object { $_.FullName })) {
   if ($n -match '^localization/[^/]+/toolkit/branding/brandings\.ftl$') {
-    $e = $zip.GetEntry($n); $sr = New-Object IO.StreamReader($e.Open()); $t = $sr.ReadToEnd(); $sr.Close()
-    $t = $t -replace 'Mozilla Firefox', 'EmberTurtle' -replace 'Firefox', 'EmberTurtle' -replace '(?m)^(-vendor-short-name\s*=\s*).*$', '${1}EmberTurtle'
-    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++
+    $t = Get-EntryText $zip $n
+    # Case-sensitive: message names such as -firefox-home-brand-name must stay as they are
+    $t = $t -creplace 'Mozilla Firefox', 'EmberTurtle' -creplace 'Firefox', 'EmberTurtle' -replace '(?m)^(-vendor-short-name\s*=\s*).*$', '${1}EmberTurtle'
+    Set-ZipEntry $zip $n ($utf8.GetBytes($t)); $changed++; Add-Hit 'brandings.ftl'
   }
-  elseif (Test-Mascot $n) { if (Set-MascotReplacement $zip $n) { $changed++ } }
+  elseif (Test-Mascot $n) { if (Set-MascotReplacement $zip $n) { $changed++; Add-Hit 'toolkit mascots' } }
+  Update-BrandText $zip $n
 }
 $zip.Dispose(); $fs.Dispose()
 Write-Host "omni.ja: $changed entries rebranded"
+Assert-Hits (@('brand.ftl', 'brand.properties', 'icon16.png', 'icon32.png', 'icon48.png', 'icon64.png', 'icon128.png',
+  'about-logo.png', 'document.ico', 'wordmark.svg', 'logo.svg', 'firefox-branding.js', 'preferences.js',
+  'activity-stream.css', 'appstrings.properties', 'browser mascots', 'toolkit mascots', 'brandings.ftl') + @($brandText | ForEach-Object { $_.file }))
 
 # ---- Recolor Firefox's purple/violet (private browsing, promos, tokens) to ember tones.
 # Any color with a hue between 235 and 300 degrees and some saturation keeps its lightness and
@@ -250,5 +299,6 @@ foreach ($file in @((Join-Path $AppDir 'browser\omni.ja'), (Join-Path $AppDir 'o
     if ($new -ne $text) { Set-ZipEntry $zip $n ($utf8.GetBytes($new)); $recolored++ }
   }
   $zip.Dispose(); $fs.Dispose()
+  if ($recolored -eq 0) { throw "Recoloring changed nothing in $file. Check the color rules against this Firefox version." }
   Write-Host ("{0}: {1} files recolored" -f (Split-Path $file -Leaf), $recolored)
 }

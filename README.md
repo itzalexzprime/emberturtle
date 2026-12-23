@@ -40,15 +40,15 @@
 
 ## ⚙️ Usage
 
-1. Download `EmberTurtle-Setup-1.0.0.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
+1. Download `EmberTurtle-Setup-1.0.1.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
 2. Run it. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**.
 3. Press **Install**. It installs for your user only and needs no administrator rights.
 4. Press **Finish**. EmberTurtle opens, and uBlock Origin and Privacy Badger install in the first minute (this needs internet once).
 5. On the start page, press **Customize** to pick a theme, search engine and tab layout.
 
-Prefer no installer? Use `EmberTurtle-Portable-1.0.0.zip`: unzip anywhere and run `EmberTurtle.exe`.
+Prefer no installer? Use `EmberTurtle-Portable-1.0.1.zip`: unzip anywhere and run `EmberTurtle.exe`.
 
-Silent install for scripts: `EmberTurtle-Setup-1.0.0.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
+Silent install for scripts: `EmberTurtle-Setup-1.0.1.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
 
 ## ✨ Why EmberTurtle
 
@@ -56,7 +56,7 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.0.exe /S` (add `/D=D:\Apps\Em
 - **Blocking built in.** [uBlock Origin](https://github.com/gorhill/uBlock) and [Privacy Badger](https://privacybadger.org/) install on first run. Strict tracking protection and fingerprint protection are on.
 - **No bloat.** No AI chatbot or smart windows, no VPN or Relay promos, no Pocket, no shopping helpers, no weather or stock widgets, no "import your history" banners, no mascot.
 - **Your layout.** Vertical or horizontal tabs, compact or normal density, bookmarks bar on or off.
-- **Four themes.** Ember (default), OLED black, Grey and Blue, with seven accent colors. Orange is used sparingly: the active tab edge, focus rings and the shield.
+- **Four themes.** Ember (default), OLED black, Grey and Blue, with six accent colors. Orange is used sparingly: the active tab edge, focus rings and the shield.
 - **Your search engine.** DuckDuckGo is the default. Google is one click away on the start page, or in Settings.
 - **English interface.** No matter which language the base Firefox was built in.
 
@@ -64,10 +64,10 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.0.exe /S` (add `/D=D:\Apps\Em
 
 | File | What it is |
 |---|---|
-| `EmberTurtle-Setup-1.0.0.exe` | The installer (and uninstaller). Recommended |
-| `EmberTurtle-Portable-1.0.0.zip` | The same files without an installer |
+| `EmberTurtle-Setup-1.0.1.exe` | The installer (and uninstaller). Recommended |
+| `EmberTurtle-Portable-1.0.1.zip` | The same files without an installer |
 | `EmberTurtle.exe` | The launcher. Starts the browser with your profile in `%APPDATA%\EmberTurtle` |
-| `app\` | The browser itself (Firefox 162.0, rebranded) with EmberTurtle's policies and defaults |
+| `app\` | The browser itself (Firefox 162.0.2, rebranded) with EmberTurtle's policies and defaults |
 | `home\` | The start page |
 | `skeleton\chrome\` | The theme files, copied into your profile on every start |
 | `Uninstall.exe` | Removes the program and, if you choose, your data |
@@ -75,7 +75,7 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.0.exe /S` (add `/D=D:\Apps\Em
 ## ☑️ Common questions and problems
 
 ### Windows says "protected your PC"
-The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.0.0.exe -Algorithm SHA256` and compare it with the release notes.
+The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.0.1.exe -Algorithm SHA256` and compare it with the release notes.
 
 ### uBlock Origin or Privacy Badger is missing
 They install on the first run and need an internet connection once. Wait a minute, then open the extensions button in the toolbar. If your network blocks addons.mozilla.org, install them manually from there.
@@ -108,7 +108,7 @@ No. It is Mozilla Firefox, repackaged with different defaults, a different look 
 No. EmberTurtle has its own folder and its own profile (`%APPDATA%\EmberTurtle`), so both can be installed and used side by side.
 
 ### Some streaming sites do not play video
-Sites that use copy protection (DRM) may need extra components that EmberTurtle does not install by itself. If a site you need does not play, open an [issue](https://github.com/itzalexzprime/emberturtle/issues) with the site name.
+Sites with copy protection (DRM) need a component from Google that EmberTurtle does not download by itself. When such a site asks, choose **Enable DRM** in the bar at the top, wait a minute and reload the page. If it still does not play, open an [issue](https://github.com/itzalexzprime/emberturtle/issues) with the site name.
 
 ### I did not find my problem
 Open an [issue](https://github.com/itzalexzprime/emberturtle/issues) and say what you did, what you expected and what happened. Screenshots help.
@@ -144,7 +144,7 @@ The full list, and how to check it yourself, is in [docs/PRIVACY.md](docs/PRIVAC
 
 ## 🛠️ Building
 
-EmberTurtle is a repackaged Firefox, not a new engine. The scripts copy an installed Firefox, remove telemetry and update programs, apply policies and default settings, rewrite names and artwork inside the browser's resource archives, patch the executable icon and pack one installer. Nothing is downloaded at build time and no source build is needed.
+EmberTurtle is a repackaged Firefox, not a new engine. The scripts copy an installed Firefox, remove telemetry and update programs, apply policies and default settings, rewrite names and artwork inside the browser's resource archives, patch the executable icon and pack one installer. No source build is needed. If the installed Firefox is not English, the build downloads Mozilla's small English language pack.
 
 ```powershell
 .\tools\build.ps1 -OutRoot .\dist\release
@@ -157,7 +157,7 @@ Details: [docs/BUILDING.md](docs/BUILDING.md).
 
 - Windows only for now.
 - The installer is not code-signed, so SmartScreen warns on first run.
-- It is a repackaged Firefox 162.0, so it gets a newer Firefox only when a new EmberTurtle build is made.
+- It is a repackaged Firefox 162.0.2, so it gets a newer Firefox only when a new EmberTurtle build is made.
 - There are no automatic security updates. Update by installing a newer release.
 
 ## ⭐ Support the project

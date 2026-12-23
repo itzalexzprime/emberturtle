@@ -1,7 +1,7 @@
 # Privacy
 
 EmberTurtle does not collect data. There is no EmberTurtle server, no account and no analytics.
-This page lists exactly what is switched off, so you can check it.
+This page lists what is switched off and what still connects, so you can check it.
 
 ## What is switched off
 
@@ -12,16 +12,22 @@ This page lists exactly what is switched off, so you can check it.
 | Updates | Automatic updates are disabled (they contact Mozilla). |
 | Content from Mozilla | Sponsored tiles, Firefox Suggest, Pocket, snippets, onboarding and "recommended" content are disabled. |
 | AI features | The AI chatbot, smart windows, link previews, smart tab groups and generated widgets are blocked. On-device page translation is kept. |
-| Network helpers | Captive-portal and connectivity checks, DNS prefetch, link prefetch and the network predictor are off. |
+| Network helpers | The permanent connection to Mozilla's push server, the country lookup, captive-portal and connectivity checks, DNS prefetch, link prefetch and the network predictor are off. |
 | Tracking | Strict tracking protection is on and locked. Fingerprint protection, Global Privacy Control and Do Not Track are on by default. |
 | Search | DuckDuckGo is the default and search suggestions are off. Google is available if you choose it (start page Customize, or Settings, Search). Bing, Yandex and shopping engines are removed from the list. |
 
 ## What still connects to the internet
 
 - **Websites you visit**, and anything those sites load.
-- **addons.mozilla.org**, once, to install uBlock Origin and Privacy Badger, and later to update them.
-- **Tracking-protection list updates** from the browser's built-in service (small lists, no personal data).
+- **addons.mozilla.org**, to install uBlock Origin and Privacy Badger, and later to check for updates to your extensions.
+- **uBlock Origin's filter lists** (for example from `ublockorigin.github.io`, `cdn.jsdelivr.net`, `pgl.yoyo.org`, `malware-filter.gitlab.io` and `publicsuffix.org`) and **Privacy Badger's list** (`www.eff.org`).
+- **Mozilla's settings service** (`firefox.settings.services.mozilla.com` and `*.cdn.mozilla.net`), for security lists such as blocked add-ons and revoked certificates, and for tracking-protection lists.
+- **Google Safe Browsing** (`safebrowsing.googleapis.com`), to download the list of known dangerous sites. This protects you from phishing and malware. Turn it off in Settings if you prefer.
+- **Video codec check** (`aus5.mozilla.org`, `ciscobinary.openh264.org`), for the H.264 codec that video calls use.
+- **Google's DRM component**, only after you choose to enable DRM on a site that needs it.
 - **Your search engine** (DuckDuckGo by default, or Google if you choose it), when you search.
+
+This list comes from logging every connection of a new 1.0.1 profile during its first minute. Contacts that happen later or less often may be missing: please report any you see.
 
 ## Verify it yourself
 
