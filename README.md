@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/themes.png" alt="EmberTurtle in its four themes: Ember, OLED black, Grey and Blue" width="100%">
+  <img src="assets/themes.png" alt="EmberTurtle with the themes Ember, OLED black, Blue and one made in the theme editor" width="100%">
 </p>
 
 ### FAKES
@@ -40,15 +40,15 @@
 
 ## ⚙️ Usage
 
-1. Download `EmberTurtle-Setup-1.0.1.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
+1. Download `EmberTurtle-Setup-1.1.0.exe` from the [latest release](https://github.com/itzalexzprime/emberturtle/releases/latest).
 2. Run it. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**.
 3. Press **Install**. It installs for your user only and needs no administrator rights.
 4. Press **Finish**. EmberTurtle opens, and uBlock Origin and Privacy Badger install in the first minute (this needs internet once).
-5. On the start page, press **Customize** to pick a theme, search engine and tab layout.
+5. On the start page, press **Customize** to pick a theme, make your own, and switch features on or off.
 
-Prefer no installer? Use `EmberTurtle-Portable-1.0.1.zip`: unzip anywhere and run `EmberTurtle.exe`.
+Prefer no installer? Use `EmberTurtle-Portable-1.1.0.zip`: unzip anywhere and run `EmberTurtle.exe`.
 
-Silent install for scripts: `EmberTurtle-Setup-1.0.1.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
+Silent install for scripts: `EmberTurtle-Setup-1.1.0.exe /S` (add `/D=D:\Apps\EmberTurtle` for another folder).
 
 ## ✨ Why EmberTurtle
 
@@ -56,7 +56,11 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.1.exe /S` (add `/D=D:\Apps\Em
 - **Blocking built in.** [uBlock Origin](https://github.com/gorhill/uBlock) and [Privacy Badger](https://privacybadger.org/) install on first run. Strict tracking protection and fingerprint protection are on.
 - **No bloat.** No AI chatbot or smart windows, no VPN or Relay promos, no Pocket, no shopping helpers, no weather or stock widgets, no "import your history" banners, no mascot.
 - **Your layout.** Vertical or horizontal tabs, compact or normal density, bookmarks bar on or off.
-- **Four themes.** Ember (default), OLED black, Grey and Blue, with six accent colors. Orange is used sparingly: the active tab edge, focus rings and the shield.
+- **Workspaces.** Separate sets of tabs for school, games or work in one window. Switch with a button or Ctrl+Shift+1 to 9.
+- **Theme editor.** Pick up to 5 colors and EmberTurtle builds a readable theme for the whole browser. Share it with a link.
+- **A living start page.** A pixel clock, your pinned sites, and a turtle that walks on the search box, sleeps at night and grows its shell as trackers get blocked.
+- **Your choice.** Clock, turtle, animations, workspaces and more each have a switch in Customize, Features.
+- **Four built-in themes.** Ember (default), OLED black, Grey and Blue, with six accent colors. Orange is used sparingly: the active tab edge, focus rings and the shield.
 - **Your search engine.** DuckDuckGo is the default. Google is one click away on the start page, or in Settings.
 - **English interface.** No matter which language the base Firefox was built in.
 
@@ -64,8 +68,8 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.1.exe /S` (add `/D=D:\Apps\Em
 
 | File | What it is |
 |---|---|
-| `EmberTurtle-Setup-1.0.1.exe` | The installer (and uninstaller). Recommended |
-| `EmberTurtle-Portable-1.0.1.zip` | The same files without an installer |
+| `EmberTurtle-Setup-1.1.0.exe` | The installer (and uninstaller). Recommended |
+| `EmberTurtle-Portable-1.1.0.zip` | The same files without an installer |
 | `EmberTurtle.exe` | The launcher. Starts the browser with your profile in `%APPDATA%\EmberTurtle` |
 | `app\` | The browser itself (Firefox 162.0.2, rebranded) with EmberTurtle's policies and defaults |
 | `home\` | The start page |
@@ -75,7 +79,7 @@ Silent install for scripts: `EmberTurtle-Setup-1.0.1.exe /S` (add `/D=D:\Apps\Em
 ## ☑️ Common questions and problems
 
 ### Windows says "protected your PC"
-The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.0.1.exe -Algorithm SHA256` and compare it with the release notes.
+The installer is not code-signed yet. Choose **More info**, then **Run anyway**. You can verify the file first with `Get-FileHash .\EmberTurtle-Setup-1.1.0.exe -Algorithm SHA256` and compare it with the release notes.
 
 ### uBlock Origin or Privacy Badger is missing
 They install on the first run and need an internet connection once. Wait a minute, then open the extensions button in the toolbar. If your network blocks addons.mozilla.org, install them manually from there.
@@ -89,14 +93,20 @@ Start page, **Customize**, **Tabs**, **Horizontal**. Or set `sidebar.verticalTab
 ### A website is broken
 Click the shield in the address bar to see what was blocked. In uBlock Origin or Privacy Badger you can turn blocking off for that one site.
 
-### The new tab page looks different from the start page
-New tabs use a plain, minimal page. The EmberTurtle start page (with Customize) opens when the browser starts and when you press the Home button.
+### I want a plain page on new tabs
+Start page, **Customize**, **Features**, and switch off **Start page on new tabs**.
+
+### How do workspaces work?
+Click the name left of the address bar (**Main** at first) and choose **New workspace**. Each workspace shows only its own tabs, and pinned tabs show in all of them. To move a tab, right-click it and choose **Move to workspace**. When you make your second workspace, EmberTurtle turns on **Open previous windows and tabs** in Settings, so your workspaces are still there after a restart. Removing a workspace keeps its tabs.
+
+### How do I share my theme?
+**Customize**, **Theme editor**, **Copy link**. Your friend pastes the link in the same place. The colors are inside the link, so nothing is uploaded.
 
 ### How do I move my bookmarks and passwords from another browser?
 **Settings, Import data**. Your Firefox bookmarks can also be exported as an HTML file and imported.
 
 ### How do I update?
-Automatic updates are off, because they would contact Mozilla. Install a newer EmberTurtle release over the old one. Your settings stay.
+Automatic updates are off. Press **Customize**, **Features**, **Check for updates** now and then: it asks GitHub for the newest version, only when you press it. Then install the newer release over the old one. Your settings stay.
 
 ### How do I uninstall?
 Windows **Settings, Apps, EmberTurtle, Uninstall**. The uninstaller asks whether to also delete your bookmarks, history and settings.
@@ -119,7 +129,9 @@ Open an [issue](https://github.com/itzalexzprime/emberturtle/issues) and say wha
 
 | Setting | Options |
 |---|---|
-| Theme | Ember, OLED black, Grey, Blue |
+| Theme | Ember, OLED black, Grey, Blue, or your own |
+| Theme editor | 1 to 5 colors, dark or light, color strength |
+| Features | Clock, 24-hour clock, turtle, animations, site icons, start page on new tabs, workspaces |
 | Accent | Auto, Ember, Amber, Green, Blue, Pink, White |
 | Search engine | DuckDuckGo (default), Google |
 | Tabs | Vertical, Horizontal |
@@ -158,7 +170,7 @@ Details: [docs/BUILDING.md](docs/BUILDING.md).
 - Windows only for now.
 - The installer is not code-signed, so SmartScreen warns on first run.
 - It is a repackaged Firefox 162.0.2, so it gets a newer Firefox only when a new EmberTurtle build is made.
-- There are no automatic security updates. Update by installing a newer release.
+- There are no automatic security updates. Use **Check for updates** and install the newer release.
 
 ## ⭐ Support the project
 

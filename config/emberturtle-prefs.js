@@ -117,6 +117,15 @@ pref("browser.tabs.hoverPreview.enabled", false);
 pref("emberturtle.theme", "ember");
 pref("emberturtle.accent", "auto");
 
+// EmberTurtle features, each with a switch on the start page (Customize, Features)
+pref("emberturtle.feature.clock", true);
+pref("emberturtle.feature.clock24", true);
+pref("emberturtle.feature.turtle", true);
+pref("emberturtle.feature.animations", true);
+pref("emberturtle.feature.icons", true);
+pref("emberturtle.feature.newtab", true);
+pref("emberturtle.feature.workspaces", true);
+
 // Language: English interface (the base Firefox ships English as its built-in fallback)
 pref("intl.locale.requested", "en-US");
 pref("intl.accept_languages", "en-US, en");

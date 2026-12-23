@@ -6,3 +6,4 @@ assets/shots/
 graphify-out/
 *.log
 Thumbs.db
+__pycache__/

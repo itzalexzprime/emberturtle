@@ -1,5 +1,7 @@
+/* Blank frames (about:blank, about:srcdoc) belong to websites. They must never get these rules, or a
+   website could read the chosen theme and recognize the user by it. */
 /* Palettes: the same values as userChrome.css, switched by the same preferences. */
-@-moz-document url-prefix("about:") {
+@-moz-document regexp("about:(?!blank|srcdoc).*") {
   :root {
     --et-base: #17120f;
     --et-surface: #221a15;
@@ -11,7 +13,7 @@
   }
 }
 @media -moz-pref("emberturtle.theme", "oled") {
-  @-moz-document url-prefix("about:") {
+  @-moz-document regexp("about:(?!blank|srcdoc).*") {
     :root {
       --et-base: #000000;
       --et-surface: #0b0b0b;
@@ -24,7 +26,7 @@
   }
 }
 @media -moz-pref("emberturtle.theme", "grey") {
-  @-moz-document url-prefix("about:") {
+  @-moz-document regexp("about:(?!blank|srcdoc).*") {
     :root {
       --et-base: #1e1f22;
       --et-surface: #2a2b2f;
@@ -37,7 +39,7 @@
   }
 }
 @media -moz-pref("emberturtle.theme", "blue") {
-  @-moz-document url-prefix("about:") {
+  @-moz-document regexp("about:(?!blank|srcdoc).*") {
     :root {
       --et-base: #0f1722;
       --et-surface: #162131;
@@ -49,15 +51,15 @@
     }
   }
 }
-@media -moz-pref("emberturtle.accent", "ember") { @-moz-document url-prefix("about:") { :root { --et-accent: #e8742a; --et-on-accent: #1a0d05; } } }
-@media -moz-pref("emberturtle.accent", "amber") { @-moz-document url-prefix("about:") { :root { --et-accent: #f2a65a; --et-on-accent: #1a0d05; } } }
-@media -moz-pref("emberturtle.accent", "green") { @-moz-document url-prefix("about:") { :root { --et-accent: #3fb27f; --et-on-accent: #1a0d05; } } }
-@media -moz-pref("emberturtle.accent", "blue") { @-moz-document url-prefix("about:") { :root { --et-accent: #4c9bff; --et-on-accent: #1a0d05; } } }
-@media -moz-pref("emberturtle.accent", "pink") { @-moz-document url-prefix("about:") { :root { --et-accent: #e5619a; --et-on-accent: #1a0d05; } } }
-@media -moz-pref("emberturtle.accent", "white") { @-moz-document url-prefix("about:") { :root { --et-accent: #f2f2f2; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "ember") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #e8742a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "amber") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #f2a65a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "green") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #3fb27f; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "blue") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #4c9bff; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "pink") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #e5619a; --et-on-accent: #1a0d05; } } }
+@media -moz-pref("emberturtle.accent", "white") { @-moz-document regexp("about:(?!blank|srcdoc).*") { :root { --et-accent: #f2f2f2; --et-on-accent: #1a0d05; } } }
 
 /* Built-in about: pages follow the chosen EmberTurtle theme. */
-@-moz-document url-prefix("about:") {
+@-moz-document regexp("about:(?!blank|srcdoc).*") {
   :root {
     --in-content-page-background: var(--et-base) !important;
     --in-content-page-color: var(--et-text) !important;

@@ -1,0 +1,122 @@
+/* EmberTurtle start page. Everything sits on the turtle's 8px pixel grid. */
+:root {
+  --base: #17120f; --surface: #221a15; --raised: #2c221b; --border: #3a2c22;
+  --text: #f2e8df; --muted: #a39486; --accent: #e8742a; --on-accent: #1a0d05; --gradient: none;
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  color-scheme: dark;
+}
+[data-theme="oled"] { --base: #000; --surface: #0b0b0b; --raised: #151515; --border: #242424; --text: #ededed; --muted: #8c8c8c; }
+[data-theme="grey"] { --base: #1e1f22; --surface: #2a2b2f; --raised: #35363b; --border: #46474d; --text: #ececee; --muted: #a6a7ad; --accent: #e0e2e7; --on-accent: #17181a; }
+[data-theme="blue"] { --base: #0f1722; --surface: #162131; --raised: #1e2d44; --border: #2b3e5c; --text: #e8eff9; --muted: #8da1bf; --accent: #4c9bff; --on-accent: #0b111a; }
+[data-accent="ember"] { --accent: #e8742a; --on-accent: #1a0d05; }
+[data-accent="amber"] { --accent: #f2a65a; --on-accent: #1a0d05; }
+[data-accent="green"] { --accent: #3fb27f; --on-accent: #06140d; }
+[data-accent="blue"]  { --accent: #4c9bff; --on-accent: #0b111a; }
+[data-accent="pink"]  { --accent: #e5619a; --on-accent: #1a050e; }
+[data-accent="white"] { --accent: #f2f2f2; --on-accent: #151515; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body {
+  margin: 0; min-height: 100vh; background: var(--gradient) fixed, var(--base); color: var(--text);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 24px 96px;
+}
+main { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+
+/* Clock */
+#clock { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 48px; }
+#time { display: flex; align-items: flex-end; gap: 8px; height: 72px; }
+#time svg { height: 72px; fill: currentColor; shape-rendering: crispEdges; }
+#time .digit { width: 51px; }
+#time .colon { width: 10px; margin: 0 4px; }
+#time .half { font-size: 20px; line-height: 1; color: var(--muted); margin-left: 4px; }
+#time .changed { animation: drop 320ms var(--ease); }
+#date { color: var(--muted); font-size: 18px; }
+
+/* The search box is the ground the turtle walks on */
+#stage { width: 100%; }
+#walker { width: 144px; height: 0; position: relative; z-index: 1; }
+#walker + form { margin-top: 0; }
+#stage:has(#walker:not([hidden])) { padding-top: 80px; }
+#turtle {
+  position: absolute; left: 0; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px;
+  transform: scaleX(var(--facing, 1)); outline-offset: 4px;
+}
+#turtle svg { display: block; overflow: visible; }
+#turtle .shut, #turtle .lid { opacity: 0; }
+#turtle.blink .lid, #turtle.asleep .lid { opacity: 1; }
+#turtle.asleep .shut { opacity: 1; }
+#turtle .head, #turtle .leg, #turtle .shell { transition: transform 260ms var(--ease); }
+#turtle.walking .leg.a { animation: step 480ms steps(1) infinite; }
+#turtle.walking .leg.b { animation: step 480ms steps(1) -240ms infinite; }
+#turtle.walking .shell, #turtle.walking .head { animation: bob 480ms steps(1) infinite; }
+/* Lying down: the shell sinks two pixels and covers the legs. Units here are turtle pixels. */
+#turtle:is(.asleep, .tucked) .shell, #turtle.asleep .head { transform: translateY(2px); }
+#turtle.tucked .head { transform: translate(-5px, 2px); }
+#turtle.tucked .head, #turtle.tucked .leg { transition-duration: 160ms; }
+#turtle .zzz { position: absolute; right: -8px; top: 0; fill: var(--muted); opacity: 0; transform: scaleX(var(--facing, 1)); }
+#turtle.asleep .zzz { animation: snore 3.2s steps(8) infinite; }
+
+form.search { width: 100%; }
+input[type="search"] {
+  width: 100%; height: 56px; padding: 0 24px; border-radius: 16px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 17px; outline: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type="search"]:hover { background: var(--raised); }
+input[type="search"]:focus { border-color: var(--accent); background: var(--raised); }
+
+/* Pins */
+#pins { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 32px; }
+.pin, .add { width: 100px; }
+.pin { position: relative; border-radius: 12px; }
+.pin a, .add {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 12px; border: 0; border-radius: 12px;
+  background: none; color: inherit; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; transition: background-color 140ms ease;
+}
+.pin a:hover, .add:hover { background: var(--surface); }
+.pin.dragging { opacity: 0.4; }
+.pin.target { box-shadow: inset 0 0 0 2px var(--accent); }
+.tile { width: 48px; height: 48px; border-radius: 12px; background: var(--raised); display: grid; place-items: center; font-size: 20px; transition: transform 160ms var(--ease); }
+.tile img { width: 28px; height: 28px; }
+.pin a:hover .tile, .add:hover .tile { transform: translateY(-2px); }
+.pin a:active .tile, .add:active .tile { transform: scale(0.94); }
+.name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.add .tile { background: none; border: 1px dashed var(--border); color: var(--muted); }
+.remove {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: var(--border);
+  color: var(--text); cursor: pointer; opacity: 0; transition: opacity 120ms ease;
+}
+.pin .remove { position: absolute; top: 4px; right: 4px; }
+.pin:hover .remove, .remove:focus-visible, .color:hover .remove { opacity: 1; }
+#adder { width: 100%; display: flex; gap: 8px; margin-top: 16px; }
+#message { min-height: 24px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.link { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Shared controls */
+input[type="text"] { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--base); color: var(--text); font: inherit; font-size: 14px; outline: none; }
+input[type="text"]:focus { border-color: var(--accent); }
+button.plain { height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--raised); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; transition: background-color 140ms ease, transform 100ms ease; }
+button.plain:hover { background: var(--border); }
+button.plain:active { transform: scale(0.97); }
+button.plain:disabled { opacity: 0.6; cursor: default; }
+:is(button, a, input[type="range"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#customize { position: fixed; top: 16px; right: 16px; }
+
+/* One entrance when the page opens */
+#clock, #stage, #pins { animation: arrive 360ms var(--ease) backwards; }
+#stage { animation-delay: 50ms; }
+#pins { animation-delay: 100ms; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes step { 50% { transform: translateY(-1px); } }
+@keyframes bob { 50% { transform: translateY(-0.5px); } }
+@keyframes snore { 0% { opacity: 0; translate: 0 0; } 30% { opacity: 1; } 100% { opacity: 0; translate: 8px -24px; } }
+
+.still *, .still { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, * { animation: none !important; transition: none !important; } }
+@media (max-width: 560px), (max-height: 640px) { #clock { margin-bottom: 24px; } #time, #time svg { height: 48px; } #time .digit { width: 34px; } #time .colon { width: 7px; } }

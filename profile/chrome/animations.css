@@ -1,0 +1,43 @@
+/* Browser animations. One switch turns all of them off: start page, Customize, Features, Animations
+   (preference emberturtle.feature.animations). They also stay off when Windows asks for less motion.
+   Only transform, opacity and colors move, so nothing on the page has to be laid out again. */
+@media -moz-pref("emberturtle.feature.animations") and (prefers-reduced-motion: no-preference) {
+  :root { --et-ease: cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+  /* Tabs: a new tab grows out of the strip, the accent edge fades in, a pressed tab gives a little */
+  .tabbrowser-tab .tab-background { transition: background-color 140ms ease, box-shadow 180ms ease, scale 120ms var(--et-ease) !important; }
+  .tabbrowser-tab:active .tab-background { scale: 0.97; }
+  .tabbrowser-tab[fadein]:not([pinned], [hidden]) > .tab-stack { animation: et-tab-in 220ms var(--et-ease); }
+  .tab-icon-image { transition: scale 160ms var(--et-ease); }
+  .tabbrowser-tab:hover .tab-icon-image { scale: 1.12; }
+
+  /* Workspaces: the tabs slide in from the side the workspace is on */
+  #tabbrowser-tabs[emberturtle-slide="next"] #tabbrowser-arrowscrollbox { animation: et-slide-next 240ms var(--et-ease); }
+  #tabbrowser-tabs[emberturtle-slide="previous"] #tabbrowser-arrowscrollbox { animation: et-slide-previous 240ms var(--et-ease); }
+  #emberturtle-workspaces > .toolbarbutton-text { transition: background-color 140ms ease; }
+
+  /* Buttons */
+  .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) { transition: background-color 140ms ease, scale 140ms var(--et-ease) !important; }
+  .toolbarbutton-1:not([disabled]):active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) { scale: 0.86; }
+
+  /* Address bar and its results */
+  #urlbar-background { transition: background-color 160ms ease, outline-color 160ms ease !important; }
+  .urlbar[breakout-extend] .urlbarView-row { animation: et-rise 180ms var(--et-ease) backwards; }
+  .urlbarView-row:nth-child(2) { animation-delay: 15ms !important; }
+  .urlbarView-row:nth-child(3) { animation-delay: 30ms !important; }
+  .urlbarView-row:nth-child(4) { animation-delay: 45ms !important; }
+  .urlbarView-row:nth-child(n + 5) { animation-delay: 60ms !important; }
+
+  /* Menus, panels and the sidebar */
+  panel[panelopen] :is(panelview[visible], .panel-subview-body) { animation: et-rise 180ms var(--et-ease); }
+  #sidebar-box:not([hidden]) > #sidebar { animation: et-fade 200ms ease; }
+  #PersonalToolbar:not([collapsed]) { animation: et-drop 180ms var(--et-ease); }
+  findbar:not([hidden]) { animation: et-rise 160ms var(--et-ease); }
+}
+
+@keyframes et-tab-in { from { opacity: 0; scale: 0.92; } }
+@keyframes et-slide-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes et-slide-previous { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes et-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes et-drop { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes et-fade { from { opacity: 0; } }

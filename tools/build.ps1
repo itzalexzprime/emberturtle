@@ -7,7 +7,7 @@
 # Never touches the source Firefox install or any Firefox profile.
 param(
     [string]$FirefoxDir = 'C:\Program Files\Mozilla Firefox',
-    [string]$Version = '1.0.1',
+    [string]$Version = '1.1.0',
     [string]$OutRoot = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -79,10 +79,17 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $prefDir 'emberturtle-early.js'),
     "pref(`"toolkit.legacyUserProfileCustomizations.stylesheets`", true);`r`n", $utf8)
 $prefsSrc = [IO.File]::ReadAllText((Join-Path $root 'config\emberturtle-prefs.js'), $utf8)
-$prefsCfg = [regex]::Replace($prefsSrc, '(?m)^pref\(', 'defaultPref(')
+$prefsCfg = [regex]::Replace($prefsSrc, '(?m)^pref\(', 'defaultPref(') + "`r`ndefaultPref(`"emberturtle.version`", `"$Version`");`r`n"
 $cfgBody = [IO.File]::ReadAllText((Join-Path $root 'config\emberturtle.cfg'), $utf8)
 # The first line of an autoconfig file must be a comment
 [IO.File]::WriteAllText((Join-Path $app 'emberturtle.cfg'), ($cfgBody.TrimEnd() + "`r`n`r`n" + $prefsCfg), $utf8)
+
+# EmberTurtle's own features. The palette code is shared with the start page.
+$features = Join-Path $app 'emberturtle'
+Copy-Item (Join-Path $root 'browser') $features -Recurse -Force
+Copy-Item (Join-Path $root 'home\palette.js') $features -Force
+$paletteCopy = Join-Path $root 'docs\palette.js'
+if ((Get-FileHash $paletteCopy).Hash -ne (Get-FileHash (Join-Path $root 'home\palette.js')).Hash) { throw 'docs\palette.js differs from home\palette.js. Copy it over first.' }
 
 # 5. English text, then EmberTurtle's names and logos
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'english.ps1') -AppDir $app -CacheDir (Join-Path $dist 'cache')

@@ -1,3 +1,4 @@
+@import url("animations.css");
 @import url("userChrome-extra.css");
 /* EmberTurtle theme. The accent color appears only on: active tab edge, focus ring, shield.
    Themes switch with the preference emberturtle.theme (ember | oled | grey | blue);
@@ -67,6 +68,7 @@
 :root {
   --toolbar-bgcolor: var(--et-base) !important;
   --toolbar-color: var(--et-text) !important;
+  --toolbarbutton-icon-fill: var(--et-text) !important;
   --lwt-accent-color: var(--et-side) !important;
   --lwt-text-color: var(--et-text) !important;
   --toolbar-field-background-color: var(--et-surface) !important;
@@ -97,10 +99,15 @@
   --color-accent-primary-active: var(--et-ember) !important;
 }
 
+/* A theme from the editor paints one gradient behind the whole window and makes the bars see-through */
+body {
+  background: var(--et-gradient, none) fixed, var(--et-base) !important;
+}
+
 #navigator-toolbox,
 #nav-bar,
 #TabsToolbar {
-  background: var(--et-base) !important;
+  background: var(--et-chrome, var(--et-base)) !important;
   border-color: var(--et-border) !important;
 }
 
@@ -109,7 +116,7 @@
 sidebar-main,
 #sidebar-main[sidebar-launcher-expanded],
 #tabbrowser-tabs[orient="vertical"] {
-  background: var(--et-side) !important;
+  background: var(--et-chrome, var(--et-side)) !important;
   background-image: none !important;
   color: var(--et-text) !important;
 }
@@ -142,6 +149,27 @@ sidebar-main,
 menupopup,
 panel {
   --panel-border-radius: 12px;
+}
+
+/* Workspaces: the button shows the name, and tab groups with only hidden tabs disappear */
+#emberturtle-workspaces {
+  & > .toolbarbutton-icon { display: none !important; }
+  & > .toolbarbutton-text {
+    display: block !important;
+    max-width: 12em;
+    margin: auto 4px !important;
+    padding: 4px 12px !important;
+    border-radius: 8px;
+    background-color: var(--et-raised) !important;
+    color: var(--et-text) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & > .toolbarbutton-menu-dropmarker { display: none !important; }
+  &:is(:hover, [open]) > .toolbarbutton-text { background-color: var(--et-border) !important; }
+}
+tab-group:not(:has(.tabbrowser-tab:not([hidden]))) {
+  display: none !important;
 }
 
 /* ---------- Remove Firefox features and promos from the interface ---------- */

@@ -22,6 +22,28 @@ The accent colors only the active tab edge, focus rings and the shield.
 
 DuckDuckGo is the default. The start page has its own setting, **Start page search**, that switches only its search box to Google. To use Google in the address bar as well, open **Settings, Search** and change **Default search engine**. Google can see what you search while it is selected.
 
+## Make your own theme
+
+Open **Customize**, **Theme editor** and pick 1 to 5 colors. They become a gradient behind the window, and EmberTurtle
+works out the rest so text stays readable. Choose **Dark** or **Light** and the color strength, or press **Surprise me**.
+
+**Copy link** gives you a link to your theme. To use someone else's, paste the link in the same place and press **Apply**.
+
+## Features
+
+Everything extra has a switch in **Customize**, **Features**: clock, 24-hour clock, turtle, animations, site icons on pins,
+start page on new tabs, and workspaces. Animations also stay off when Windows is set to show less motion.
+
+## Workspaces
+
+Click the workspace name left of the address bar to switch, add, rename or remove. **Ctrl+Shift+1** to **9** switch directly.
+Right-click a tab for **Move to workspace**. Pinned tabs show in every workspace. Private windows have no workspaces.
+With more than one workspace, closing the last tab opens a new one instead of closing the window, so hidden tabs stay safe.
+
+## Pinned sites
+
+**Add site** adds one, and the cross removes it (with Undo). Drag pins to reorder them, or press **Alt+Left** and **Alt+Right**.
+
 ## Tabs
 
 **Vertical** tabs sit in a sidebar on the left. **Horizontal** tabs sit across the top, like a classic browser, and the icon strip on the left is hidden. History and bookmarks are still in the menu.
@@ -36,7 +58,9 @@ The settings are ordinary browser preferences. Open `about:config` and search fo
 
 | Preference | Values |
 |---|---|
-| `emberturtle.theme` | `ember`, `oled`, `grey`, `blue` |
+| `emberturtle.theme` | `ember`, `oled`, `grey`, `blue`, `custom` |
+| `emberturtle.colors` | Your theme, such as `d60-e8742a-4c9bff` (dark, strength 60, colors) |
+| `emberturtle.feature.*` | `true` or `false` for each feature |
 | `emberturtle.accent` | `auto`, `ember`, `amber`, `green`, `blue`, `pink`, `white` |
 | `sidebar.verticalTabs` | `true` (vertical) or `false` (horizontal) |
 | default search engine | **Settings, Search, Default search engine** |
